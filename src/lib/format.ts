@@ -53,3 +53,15 @@ export function createExcerpt(htmlOrText: string, maxLength = 135): string {
   return `${plain.slice(0, maxLength).trimEnd()}…`;
 }
 
+/**
+ * Menghitung estimasi waktu baca artikel (rata-rata 180 kata/menit).
+ */
+export function estimateReadingMinutes(htmlOrText: string): number {
+  const words = htmlOrText
+    .replace(/<[^>]+>/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
+}
+

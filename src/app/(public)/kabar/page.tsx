@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import { SectionHeader } from "@/components/layout/section-header";
+import { getAllKabar } from "@/lib/data/public";
+import { KabarCatalog } from "@/components/kabar/kabar-catalog";
 
 export const metadata: Metadata = {
   title: "Kabar Terbaru",
+  description:
+    "Warta, liputan kegiatan, dan berita terbaru PAC IPNU IPPNU Kecamatan Bangsri.",
 };
 
-export default function KabarPage() {
+export default async function KabarPage() {
+  const items = await getAllKabar();
+
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0 pt-24 md:pt-32 pb-16 md:pb-24 space-y-4">
-      <SectionHeader word1="Kabar" word2="Terbaru" highlightOn="first" />
-      <p className="text-sm sm:text-base text-ink-muted max-w-2xl">
-        Liputan terbaru seputar kegiatan kaderisasi, pengabdian masyarakat, dan dinamika pelajar NU Kecamatan Bangsri.
-      </p>
-    </section>
+    <div className="pt-28 md:pt-36 pb-16 md:pb-24">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0">
+        <KabarCatalog items={items} />
+      </section>
+    </div>
   );
 }
-

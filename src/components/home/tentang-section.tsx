@@ -3,20 +3,26 @@ import { SectionHeader } from "@/components/layout/section-header";
 
 interface TentangSectionProps {
   tentangKami: string;
+  showHeader?: boolean;
 }
 
 /**
  * SECTION 02: Tentang PAC IPNU IPPNU Kecamatan Bangsri
  * Layout 2 Kolom:
- * - Kiri: Header Tentang Kami + Headline Aswaja + 1 Paragraf Profil (sinkron database)
+ * - Kiri: Header Tentang Kami (opsional jika sudah ditampilkan terpusat di atas) + Headline Aswaja + 1 Paragraf Profil
  * - Kanan: Concentric Orbital Rings + 3 Kartu Foto Berlapis (skala proporsional responsif)
  */
-export function TentangSection({ tentangKami }: TentangSectionProps) {
+export function TentangSection({
+  tentangKami,
+  showHeader = true,
+}: TentangSectionProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-9 items-center">
       {/* Kolom Kiri: Profil Organisasi */}
       <div className="lg:col-span-6 space-y-5">
-        <SectionHeader word1="Tentang" word2="Kami" highlightOn="first" />
+        {showHeader ? (
+          <SectionHeader word1="Tentang" word2="Kami" highlightOn="first" />
+        ) : null}
 
         <h2 className="text-2xl sm:text-[32px] font-extrabold tracking-[-0.02em] leading-[1.2] text-forest-950">
           Membangun <span className="text-emerald-600">generasi pelajar</span>{" "}

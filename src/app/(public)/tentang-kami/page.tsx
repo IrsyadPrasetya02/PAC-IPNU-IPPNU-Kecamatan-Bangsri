@@ -1,21 +1,46 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/layout/section-header";
+import { TentangSection } from "@/components/home/tentang-section";
+import { VisiMisiSection } from "@/components/home/visi-misi-section";
 import { getSiteSettings } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
+  description:
+    "Profil, Visi, dan Misi organisasi PAC IPNU IPPNU Kecamatan Bangsri, Kabupaten Jepara.",
 };
 
+/**
+ * Halaman Tentang Kami (/tentang-kami) — PRD Bagian 4.2
+ * Menggunakan tampilan yang sama dengan section Tentang Kami & Visi Misi di Home,
+ * namun dengan posisi header "Tentang Kami" terpusat di tengah.
+ */
 export default async function TentangKamiPage() {
   const settings = await getSiteSettings();
 
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0 pt-24 md:pt-32 pb-16 md:pb-24 space-y-6">
-      <SectionHeader word1="Tentang" word2="Kami" highlightOn="first" />
-      <p className="text-sm sm:text-base text-ink-muted max-w-3xl leading-relaxed">
-        {settings.tentang_kami}
-      </p>
-    </section>
+    <div className="pt-28 md:pt-36 pb-16 md:pb-24">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0 space-y-10 md:space-y-14">
+        {/* Header Terpusat di Tengah */}
+        <div className="text-center space-y-3">
+          <SectionHeader
+            word1="Tentang"
+            word2="Kami"
+            align="center"
+            highlightOn="first"
+          />
+          <p className="text-xs sm:text-sm text-ink-subtle max-w-xl mx-auto">
+            Mengenal lebih dekat gerakan keterpelajaran, kaderisasi, dan ruang
+            kolaborasi PAC IPNU IPPNU Kecamatan Bangsri.
+          </p>
+        </div>
+
+        {/* 2-Column Profil + Layered 3-Photo Orbital Visuals */}
+        <TentangSection tentangKami={settings.tentang_kami} showHeader={false} />
+
+        {/* Bento Cards Visi & Misi */}
+        <VisiMisiSection visi={settings.visi} misi={settings.misi} />
+      </section>
+    </div>
   );
 }
-

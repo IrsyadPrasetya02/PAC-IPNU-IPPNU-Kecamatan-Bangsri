@@ -95,3 +95,89 @@ export async function getLatestKabar(limit = 3): Promise<Kabar[]> {
   return data as Kabar[];
 }
 
+export async function getAllKarya(): Promise<Karya[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("karya");
+
+  const supabase = createPublicSupabase();
+  if (!supabase) return SEED_KARYA;
+
+  const { data, error } = await supabase
+    .from("karya")
+    .select("*")
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+
+  if (error || !data || data.length === 0) {
+    return SEED_KARYA;
+  }
+
+  return data as Karya[];
+}
+
+export async function getKaryaBySlug(slug: string): Promise<Karya | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("karya", `karya-${slug}`);
+
+  const supabase = createPublicSupabase();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("karya")
+      .select("*")
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle();
+
+    if (!error && data) {
+      return data as Karya;
+    }
+  }
+
+  return SEED_KARYA.find((item) => item.slug === slug) ?? null;
+}
+
+export async function getAllKabar(): Promise<Kabar[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("kabar");
+
+  const supabase = createPublicSupabase();
+  if (!supabase) return SEED_KABAR;
+
+  const { data, error } = await supabase
+    .from("kabar")
+    .select("*")
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+
+  if (error || !data || data.length === 0) {
+    return SEED_KABAR;
+  }
+
+  return data as Kabar[];
+}
+
+export async function getKabarBySlug(slug: string): Promise<Kabar | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("kabar", `kabar-${slug}`);
+
+  const supabase = createPublicSupabase();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("kabar")
+      .select("*")
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle();
+
+    if (!error && data) {
+      return data as Kabar;
+    }
+  }
+
+  return SEED_KABAR.find((item) => item.slug === slug) ?? null;
+}
+
