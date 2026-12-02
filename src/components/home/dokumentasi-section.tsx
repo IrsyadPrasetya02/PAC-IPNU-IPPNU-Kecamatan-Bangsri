@@ -242,7 +242,7 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
                 role="button"
                 aria-label={`Buka galeri dokumentasi ${album.nama_kegiatan}`}
                 className={cn(
-                  "group absolute left-1/2 top-1/2 w-[var(--card-w)] h-[var(--card-h)] overflow-hidden rounded-[20px] bg-[#051612] cursor-grab active:cursor-grabbing select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800",
+                  "group absolute left-1/2 top-1/2 w-[var(--card-w)] h-[var(--card-h)] overflow-hidden rounded-xl bg-[#051612] cursor-grab active:cursor-grabbing select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800",
                   isActive
                     ? "shadow-[var(--shadow-elevated)]"
                     : "shadow-[var(--shadow-card)]"
