@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Official Heritage Bento 60-30-10 Tokens */
+  --background: #F4F6F5;
+  --foreground: #0C2B25;
+  --card: #FFFFFF;
+  --card-foreground: #0C2B25;
+  --popover: #FFFFFF;
+  --popover-foreground: #0C2B25;
+  --primary: #135B43;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E6F3EE;
+  --secondary-foreground: #0C2B25;
+  --muted: #EAEFED;
+  --muted-foreground: #647B76;
+  --accent: #EAB308;
+  --accent-foreground: #0C2B25;
+  --destructive: #DC2626;
+  --border: #DFE6E3;
+  --input: #DFE6E3;
+  --ring: #135B43;
+  --radius: 1.25rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand Semantic Palette (Synced with FigCraft Design System) */
+  --color-forest-950: #0C2B25;
+  --color-emerald-800: #135B43;
+  --color-emerald-600: #1C875D;
+  --color-emerald-btn: #16835B;
+  --color-gold-500: #EAB308;
+  --color-gold-400: #FACC15;
+  --color-gold-100: #FEF9C3;
+  --color-canvas: #F4F6F5;
+  --color-surface: #FFFFFF;
+  --color-ink-muted: #3B5550;
+  --color-ink-subtle: #647B76;
+  --color-line: #DFE6E3;
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-serif-italic: var(--font-playfair), Georgia, serif;
+
+  /* Elevation Shadows */
+  --shadow-card: 0 8px 24px -8px rgba(12, 43, 37, 0.08), 0 1px 3px rgba(12, 43, 37, 0.04);
+  --shadow-float: 0 16px 36px -8px rgba(12, 43, 37, 0.20), 0 2px 6px rgba(12, 43, 37, 0.08);
+  --shadow-elevated: 0 24px 48px -10px rgba(6, 24, 20, 0.34), 0 4px 10px rgba(6, 24, 20, 0.14);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-forest-950);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Hero Dot-Matrix Pattern */
+.hero-dots {
+  background-image: radial-gradient(rgba(167, 243, 208, 0.18) 1.2px, transparent 1.2px);
+  background-size: 38px 38px;
+}
+
+/* Infinite Horizontal Auto-Scroll Marquee (Section Dokumentasi Kegiatan) */
+@keyframes doc-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.doc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: doc-marquee 34s linear infinite;
+}
+
+.doc-marquee-wrap:hover .doc-marquee-track,
+.doc-marquee-wrap:focus-within .doc-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Signature Multi-Layer Emerald + Warm Gold Footer Glow */
+.footer-glow-card {
+  background:
+    radial-gradient(ellipse 68% 78% at 86% 96%, rgba(250, 204, 21, 0.44) 0%, rgba(202, 138, 4, 0.20) 45%, rgba(5, 17, 14, 0) 100%),
+    radial-gradient(ellipse 58% 70% at 42% 98%, rgba(28, 135, 93, 0.36) 0%, rgba(5, 17, 14, 0) 100%),
+    linear-gradient(132deg, #050E0C 0%, #071A15 32%, #0F4A36 64%, #8C6514 88%, #EAB308 100%);
 }
