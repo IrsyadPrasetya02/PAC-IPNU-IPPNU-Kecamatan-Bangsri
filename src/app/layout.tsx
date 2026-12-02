@@ -59,7 +59,7 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} ${playfair.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col overflow-x-hidden selection:bg-gold-100 selection:text-forest-950">
+      <body className="min-h-screen flex flex-col overflow-x-clip selection:bg-gold-100 selection:text-forest-950">
         {children}
       </body>
     </html>

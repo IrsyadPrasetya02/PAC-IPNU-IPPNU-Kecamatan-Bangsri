@@ -24,7 +24,7 @@ export function KabarPreviewSection({ items }: KabarPreviewSectionProps) {
           href="/kabar"
           className={cn(
             buttonVariants({ variant: "emerald" }),
-            "self-start sm:self-auto text-xs sm:text-[13px]"
+            "self-start sm:self-auto text-xs sm:text-[0.8125rem]"
           )}
         >
           <span>Lihat Berita Lainnya</span>

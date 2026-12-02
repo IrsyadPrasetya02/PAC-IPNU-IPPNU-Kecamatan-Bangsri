@@ -34,7 +34,7 @@ export function KaryaPreviewSection({ items }: KaryaPreviewSectionProps) {
       <div className="flex justify-center pt-1">
         <Link
           href="/karya"
-          className={cn(buttonVariants({ variant: "emerald" }), "text-xs sm:text-[13px]")}
+          className={cn(buttonVariants({ variant: "emerald" }), "text-xs sm:text-[0.8125rem]")}
         >
           <span>Lihat Karya Lainnya</span>
           <ArrowRight className="w-4 h-4 text-gold-400" />

@@ -14,12 +14,12 @@ export function KaryaCard({ item }: KaryaCardProps) {
   return (
     <Link
       href={`/karya/${item.slug}`}
-      className="group bg-surface rounded-[20px] p-6 border border-line shadow-[var(--shadow-card)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
+      className="group bg-surface rounded-[1.25rem] p-6 border border-line shadow-[var(--shadow-card)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
     >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <Badge variant="goldSoft">{item.kategori}</Badge>
-          <span className="text-[11px] font-semibold text-ink-subtle">
+          <span className="text-[0.6875rem] font-semibold text-ink-subtle">
             {dateLabel}
           </span>
         </div>
@@ -28,7 +28,7 @@ export function KaryaCard({ item }: KaryaCardProps) {
           {item.judul}
         </h3>
 
-        <p className="text-[13px] text-ink-muted leading-[1.55]">{excerpt}</p>
+        <p className="text-[0.8125rem] text-ink-muted leading-[1.55]">{excerpt}</p>
       </div>
 
       <div className="pt-3.5 border-t border-line flex items-center justify-between text-xs">

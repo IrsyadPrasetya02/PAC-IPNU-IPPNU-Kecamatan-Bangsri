@@ -70,16 +70,27 @@
 
 html {
   scroll-behavior: smooth;
-  /* Warna kanvas saat overscroll = warna dasar hero (bukan putih) */
-  background-color: #061F19;
-  /* contain: cegah scroll chaining tanpa mematikan pull-to-refresh Chrome Android */
+  /* Default kanvas putih agar saat scroll mentok ke bawah tetap putih */
+  background-color: #FFFFFF;
+  /* contain: cegah scroll chaining & redam overscroll tanpa mematikan pull-to-refresh Chrome Android */
   overscroll-behavior-y: contain;
 }
 
-/* Emulasi tampilan setara zoom browser 90% pada desktop */
+/* Khusus posisi paling atas halaman Home (Hero Banner), kanvas mengikuti hijau gelap Hero */
+html[data-top-hero="true"] {
+  background-color: #061F19;
+}
+
+/* Penyesuaian skala proporsional agar di zoom browser 100% setara tampilan proporsional 90% */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  html {
+    font-size: 87.5%;
+  }
+}
+
 @media (min-width: 1024px) {
   html {
-    font-size: 90%;
+    font-size: 81.25%;
   }
 }
 
@@ -87,6 +98,7 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-forest-950);
   font-family: var(--font-sans);
+  overscroll-behavior-y: contain;
   -webkit-font-smoothing: antialiased;
 }
 

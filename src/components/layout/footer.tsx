@@ -25,7 +25,7 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer id="footer-contact" className="px-3 sm:px-4 pt-2 scroll-mt-6">
-      <div className="footer-glow-card relative max-w-[87.75rem] mx-auto rounded-[24px] sm:rounded-[26px] border border-white/12 overflow-hidden min-h-[23.75rem] sm:min-h-[29.25rem] p-7 sm:p-12 flex flex-col justify-between text-white">
+      <div className="footer-glow-card relative max-w-[87.75rem] mx-auto rounded-[1.5rem] sm:rounded-[1.625rem] border border-white/12 overflow-hidden min-h-[23.75rem] sm:min-h-[29.25rem] p-7 sm:p-12 flex flex-col justify-between text-white">
         {/* Baris Atas: Menu Navigasi (Kiri) + Ikon Sosial & Kontak Pengurus (Kanan) */}
         <div className="relative z-10 flex flex-col md:flex-row justify-between gap-10">
           {/* Navigasi Cepat */}
@@ -187,7 +187,7 @@ export function Footer({ settings }: FooterProps) {
         <div
           aria-hidden="true"
           className="pointer-events-none select-none text-center font-bold tracking-[-0.04em] leading-[0.94] text-white/[0.19] pt-8 sm:pt-4 -mb-2"
-          style={{ fontSize: "clamp(2.4rem, 11.4vw, 10.6rem)" }}
+          style={{ fontSize: "clamp(2.2rem, 9.6vw, 10.6rem)" }}
         >
           <span className="block">PAC IPNU IPPNU</span>
           <span className="block">KEC. BANGSRI</span>

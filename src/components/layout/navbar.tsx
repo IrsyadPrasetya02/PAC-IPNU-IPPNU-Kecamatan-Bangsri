@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Users, Feather, Newspaper, Phone } from "lucide-react";
@@ -35,6 +36,29 @@ export function scrollToFooterContact() {
  */
 export function PublicNavbar() {
   const pathname = usePathname();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (pathname !== "/") {
+      delete root.dataset.topHero;
+      return;
+    }
+
+    const syncTopHero = () => {
+      if (window.scrollY <= 180) {
+        root.dataset.topHero = "true";
+      } else {
+        delete root.dataset.topHero;
+      }
+    };
+
+    syncTopHero();
+    window.addEventListener("scroll", syncTopHero, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", syncTopHero);
+      delete root.dataset.topHero;
+    };
+  }, [pathname]);
 
   return (
     <>

@@ -116,7 +116,7 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
 
   return (
     <section id="kalender-section" className="px-3 sm:px-6 scroll-mt-24">
-      <div className="relative max-w-[86.625rem] mx-auto overflow-hidden rounded-[26px] sm:rounded-[28px] bg-gradient-to-br from-emerald-800 via-[#0F4D39] to-forest-950 text-white p-5 sm:p-10 lg:p-12 shadow-[var(--shadow-float)] border border-white/15">
+      <div className="relative max-w-[86.625rem] mx-auto overflow-hidden rounded-[1.625rem] sm:rounded-[1.75rem] bg-gradient-to-br from-emerald-800 via-[#0F4D39] to-forest-950 text-white p-5 sm:p-10 lg:p-12 shadow-[var(--shadow-float)] border border-white/15">
         {/* Oversized Bottom Watermark */}
         <div
           aria-hidden="true"
@@ -134,7 +134,7 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
               highlightOn="second"
               theme="dark"
             />
-            <p className="text-xs sm:text-[13px] font-semibold text-white/85 flex items-center gap-2">
+            <p className="text-xs sm:text-[0.8125rem] font-semibold text-white/85 flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-gold-500 inline-block shrink-0" />
               <span>Pilih tanggal bertanda emas untuk melihat detail kegiatan</span>
             </p>
@@ -143,7 +143,7 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
           {/* 2-Column Calendar + Event Detail */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Kiri: Komponen Kalender Bulanan */}
-            <div className="lg:col-span-7 bg-forest-950/80 backdrop-blur-sm rounded-[20px] p-5 sm:p-7 border border-white/15 shadow-xl">
+            <div className="lg:col-span-7 bg-forest-950/80 backdrop-blur-sm rounded-[1.25rem] p-5 sm:p-7 border border-white/15 shadow-xl">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div className="flex items-center gap-2">
                   <button
@@ -167,13 +167,13 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
                   </button>
                 </div>
 
-                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-800 text-gold-400 border border-white/15">
+                <span className="text-[0.6875rem] font-bold px-3 py-1 rounded-full bg-emerald-800 text-gold-400 border border-white/15">
                   {monthEventCount} Agenda Aktif
                 </span>
               </div>
 
               {/* Nama Hari */}
-              <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center text-[11px] sm:text-xs font-bold text-white/45 mb-2.5">
+              <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center text-[0.6875rem] sm:text-xs font-bold text-white/45 mb-2.5">
                 {HARI_SINGKAT.map((hari) => (
                   <div key={hari}>{hari}</div>
                 ))}
@@ -196,7 +196,7 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
                       <div
                         key={iso}
                         aria-disabled="true"
-                        className="h-10 sm:h-11 rounded-xl flex items-center justify-center text-xs sm:text-[13px] font-medium text-white/25 select-none"
+                        className="h-10 sm:h-11 rounded-xl flex items-center justify-center text-xs sm:text-[0.8125rem] font-medium text-white/25 select-none"
                       >
                         {day}
                       </div>
@@ -211,13 +211,13 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
                       aria-label={`Lihat kegiatan tanggal ${formatTanggalIndo(iso, "long")}`}
                       aria-pressed={isSelected}
                       className={cn(
-                        "h-10 sm:h-11 rounded-[7px] flex flex-col items-center justify-center transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400",
+                        "h-10 sm:h-11 rounded-[0.4375rem] flex flex-col items-center justify-center transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400",
                         isSelected
                           ? "bg-gold-500 text-forest-950 font-extrabold scale-105 shadow-md ring-1 ring-white/70"
                           : "bg-emerald-800 text-white hover:bg-emerald-600 font-bold border border-white/15"
                       )}
                     >
-                      <span className="text-xs sm:text-[13px] leading-none">
+                      <span className="text-xs sm:text-[0.8125rem] leading-none">
                         {day}
                       </span>
                       <span
@@ -233,12 +233,12 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
             </div>
 
             {/* Kanan: Container Deskripsi Kegiatan */}
-            <div className="lg:col-span-5 bg-surface text-forest-950 rounded-[20px] p-6 sm:p-8 border border-line shadow-xl flex flex-col justify-between min-h-[18.125rem]">
+            <div className="lg:col-span-5 bg-surface text-forest-950 rounded-[1.25rem] p-6 sm:p-8 border border-line shadow-xl flex flex-col justify-between min-h-[18.125rem]">
               {activeEvent ? (
                 <>
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-800 text-gold-400">
+                      <span className="text-[0.6875rem] font-bold px-3 py-1 rounded-full bg-emerald-800 text-gold-400">
                         {formatTanggalIndo(activeEvent.tanggal, "long")}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-subtle">
@@ -255,7 +255,7 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
                             type="button"
                             onClick={() => setSelectedEventIdx(idx)}
                             className={cn(
-                              "px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors",
+                              "px-2.5 py-1 rounded-full text-[0.6875rem] font-bold cursor-pointer transition-colors",
                               idx === selectedEventIdx
                                 ? "bg-gold-100 text-forest-950"
                                 : "bg-canvas text-ink-subtle hover:text-forest-950"

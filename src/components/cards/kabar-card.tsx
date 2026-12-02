@@ -16,7 +16,7 @@ export function KabarCard({ item }: KabarCardProps) {
   return (
     <Link
       href={`/kabar/${item.slug}`}
-      className="group bg-surface rounded-[20px] overflow-hidden border border-line shadow-[var(--shadow-card)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
+      className="group bg-surface rounded-[1.25rem] overflow-hidden border border-line shadow-[var(--shadow-card)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
     >
       <div>
         <div className="relative h-44 sm:h-[11.5rem] overflow-hidden bg-forest-950">
@@ -31,13 +31,13 @@ export function KabarCard({ item }: KabarCardProps) {
         </div>
 
         <div className="p-5 pb-3 space-y-2.5">
-          <span className="block text-[11px] font-bold text-emerald-600">
+          <span className="block text-[0.6875rem] font-bold text-emerald-600">
             {dateLabel}
           </span>
           <h3 className="text-base font-extrabold text-forest-950 group-hover:text-emerald-600 transition-colors leading-[1.32] line-clamp-2">
             {item.judul}
           </h3>
-          <p className="text-[13px] text-ink-muted leading-[1.52] line-clamp-3">
+          <p className="text-[0.8125rem] text-ink-muted leading-[1.52] line-clamp-3">
             {summary}
           </p>
         </div>

@@ -248,7 +248,7 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
                     : "shadow-[var(--shadow-card)]"
                 )}
                 style={{
-                  transform: `translate(-50%, -50%) translateX(calc(${offset} * (var(--card-w) * 0.94 + 5px) + ${dragX}px)) scale(${isActive ? 1 : 0.88})`,
+                  transform: `translate(-50%, -50%) translateX(calc(${offset} * (var(--card-w) * 0.94 + 0.3125rem) + ${dragX}px)) scale(${isActive ? 1 : 0.88})`,
                   zIndex: isActive ? 30 : 20 - Math.abs(offset),
                   opacity: isVisible ? (isActive ? 1 : 0.8) : 0,
                   pointerEvents: isVisible ? "auto" : "none",
@@ -292,7 +292,7 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
                   <div>
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#061A15]/65 backdrop-blur-xs border text-[10px] font-bold",
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#061A15]/65 backdrop-blur-xs border text-[0.625rem] font-bold",
                         isActive
                           ? "border-gold-500/45 text-gold-400"
                           : "border-white/30 text-white/90"
@@ -315,7 +315,7 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
                     >
                       {album.nama_kegiatan}
                     </h3>
-                    <span className="shrink-0 text-right text-[10px] font-medium leading-tight text-white/90">
+                    <span className="shrink-0 text-right text-[0.625rem] font-medium leading-tight text-white/90">
                       {dateStr || "Dokumentasi"}
                     </span>
                   </div>
@@ -337,11 +337,11 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
           }}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-forest-950/88 backdrop-blur-md p-3 sm:p-6"
         >
-          <div className="bg-surface rounded-[24px] max-w-4xl w-full overflow-hidden border border-line shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="bg-surface rounded-[1.5rem] max-w-4xl w-full overflow-hidden border border-line shadow-2xl flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-line">
               <div>
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600">
+                <span className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-emerald-600">
                   {formatTanggalIndo(activeAlbum.tanggal_kegiatan, "long") ||
                     "Arsip Visual"}{" "}
                   • {activePhotos.length} Foto

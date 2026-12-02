@@ -12,6 +12,7 @@ interface BrandLogosProps {
  * - Sebelah Kanan: LOGO RESMI IPPNU
  */
 export function BrandLogos({ size = 36, className }: BrandLogosProps) {
+  const sizeRem = `${size / 16}rem`;
   return (
     <span className={cn("inline-flex items-center gap-2 select-none", className)}>
       <Image
@@ -20,6 +21,7 @@ export function BrandLogos({ size = 36, className }: BrandLogosProps) {
         width={size}
         height={size}
         priority
+        style={{ width: sizeRem, height: sizeRem }}
         className="object-contain transition-transform duration-200 group-hover:scale-105"
       />
       <Image
@@ -28,6 +30,7 @@ export function BrandLogos({ size = 36, className }: BrandLogosProps) {
         width={size}
         height={size}
         priority
+        style={{ width: sizeRem, height: sizeRem }}
         className="object-contain transition-transform duration-200 group-hover:scale-105"
       />
     </span>

@@ -103,7 +103,7 @@ export function VisiMisiSection({ visi, misi }: VisiMisiSectionProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-[480fr_700fr] gap-5 items-stretch">
       {/* Kartu Visi */}
-      <div className="relative min-h-[301px] overflow-hidden rounded-[20px] border border-white/22 bg-forest-950 text-white p-7 sm:p-[33px] shadow-[var(--shadow-card)] flex flex-col justify-start">
+      <div className="relative min-h-[18.8125rem] overflow-hidden rounded-[1.25rem] border border-white/22 bg-forest-950 text-white p-7 sm:p-[2.0625rem] shadow-[var(--shadow-card)] flex flex-col justify-start">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute right-3 sm:right-5 -bottom-7 text-[6.25rem] sm:text-[7.5rem] font-extrabold italic leading-none text-[#1C875D]/20"
@@ -111,7 +111,7 @@ export function VisiMisiSection({ visi, misi }: VisiMisiSectionProps) {
           VISI
         </span>
 
-        <div className="relative z-10 max-w-[414px] w-full mx-auto text-center">
+        <div className="relative z-10 max-w-[25.875rem] w-full mx-auto text-center">
           <h3 className="text-[1.75rem] sm:text-[2rem] font-extrabold italic leading-[1.2] tracking-normal text-white">
             VISI
           </h3>
@@ -122,7 +122,7 @@ export function VisiMisiSection({ visi, misi }: VisiMisiSectionProps) {
       </div>
 
       {/* Kartu Misi */}
-      <div className="relative min-h-[301px] overflow-hidden rounded-[20px] border border-white/22 bg-emerald-800 text-white p-7 sm:p-[33px] shadow-[var(--shadow-card)] flex flex-col justify-start">
+      <div className="relative min-h-[18.8125rem] overflow-hidden rounded-[1.25rem] border border-white/22 bg-emerald-800 text-white p-7 sm:p-[2.0625rem] shadow-[var(--shadow-card)] flex flex-col justify-start">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute right-3 sm:right-5 -bottom-7 text-[6.25rem] sm:text-[7.5rem] font-extrabold italic leading-none text-[#1C875D]/20"
@@ -139,16 +139,16 @@ export function VisiMisiSection({ visi, misi }: VisiMisiSectionProps) {
             {misi.map((item, idx) => (
               <li key={idx} className="flex items-start gap-3">
                 {/* Double-layered pill badge sesuai Group 2 FigCraft */}
-                <span className="relative w-[38px] h-[29px] shrink-0 mt-0.5">
+                <span className="relative w-[2.375rem] h-[1.8125rem] shrink-0 mt-0.5">
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-0 w-[32px] h-[25px] rounded-r-[15px]"
+                    className="absolute left-0 top-0 w-[2rem] h-[1.5625rem] rounded-r-[0.9375rem]"
                     style={{
                       background:
                         "linear-gradient(90deg, rgba(255, 212, 80, 0.48) 0%, rgba(255, 212, 80, 0) 100%)",
                     }}
                   />
-                  <span className="absolute left-[6px] top-[4px] w-[32px] h-[25px] rounded-r-[15px] bg-gold-500 text-forest-950 font-extrabold text-[15px] sm:text-[16px] leading-none inline-flex items-center justify-center">
+                  <span className="absolute left-[0.375rem] top-[0.25rem] w-[2rem] h-[1.5625rem] rounded-r-[0.9375rem] bg-gold-500 text-forest-950 font-extrabold text-[0.9375rem] sm:text-[1rem] leading-none inline-flex items-center justify-center">
                     {idx + 1}
                   </span>
                 </span>
