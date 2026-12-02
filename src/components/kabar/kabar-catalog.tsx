@@ -48,7 +48,7 @@ export function KabarCatalog({ items }: KabarCatalogProps) {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3">
           <SectionHeader word1="Kabar" word2="Terbaru" highlightOn="first" />
-          <p className="text-sm sm:text-[15px] text-ink-muted max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-[0.9375rem] text-ink-muted max-w-2xl leading-relaxed">
             Liputan terbaru seputar kegiatan kaderisasi, pengabdian masyarakat,
             dan dinamika pelajar NU Kecamatan Bangsri.
           </p>
@@ -87,7 +87,7 @@ export function KabarCatalog({ items }: KabarCatalogProps) {
           href={`/kabar/${leadItem.slug}`}
           className="group grid grid-cols-1 lg:grid-cols-12 bg-forest-950 text-white rounded-[24px] overflow-hidden border border-white/15 shadow-[var(--shadow-float)] hover:-translate-y-0.5 transition-all duration-300"
         >
-          <div className="lg:col-span-7 relative min-h-[250px] sm:min-h-[340px] bg-[#061F19] overflow-hidden">
+          <div className="lg:col-span-7 relative min-h-[15.625rem] sm:min-h-[21.25rem] bg-[#061F19] overflow-hidden">
             <Image
               src={optimizeCloudinaryUrl(leadItem.thumbnail_url, {
                 width: 1200,
@@ -112,7 +112,7 @@ export function KabarCatalog({ items }: KabarCatalogProps) {
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white group-hover:text-gold-400 transition-colors leading-[1.26]">
+              <h2 className="text-xl sm:text-2xl lg:text-[1.625rem] font-extrabold text-white group-hover:text-gold-400 transition-colors leading-[1.26]">
                 {leadItem.judul}
               </h2>
 

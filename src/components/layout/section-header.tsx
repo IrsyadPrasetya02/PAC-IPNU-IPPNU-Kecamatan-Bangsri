@@ -28,7 +28,7 @@ export function SectionHeader({
       <div className={cn(align === "center" ? "text-center" : "text-left", className)}>
         <span
           className={cn(
-            "inline-block font-mono font-bold italic text-4xl sm:text-[48px] px-4 py-0.5 leading-none",
+            "inline-block font-mono font-bold italic text-4xl sm:text-[3rem] px-4 py-0.5 leading-none",
             isDark
               ? "text-white bg-gradient-to-r from-gold-500 via-gold-500/85 to-gold-500/10"
               : "text-forest-950 bg-emerald-600/22"
@@ -50,7 +50,7 @@ export function SectionHeader({
     >
       <span
         className={cn(
-          "text-3xl sm:text-[40px] font-bold leading-tight",
+          "text-3xl sm:text-[2.5rem] font-bold leading-tight",
           isDark ? "text-white" : "text-forest-950",
           highlightOn === "first" &&
             (isDark
@@ -62,7 +62,7 @@ export function SectionHeader({
       </span>
       <span
         className={cn(
-          "font-mono font-bold italic text-4xl sm:text-[48px] ml-2.5 leading-none",
+          "font-mono font-bold italic text-4xl sm:text-[3rem] ml-2.5 leading-none",
           isDark ? "text-white" : "text-forest-950",
           highlightOn === "second" &&
             (isDark

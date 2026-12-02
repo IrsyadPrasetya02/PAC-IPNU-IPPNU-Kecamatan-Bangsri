@@ -13,7 +13,7 @@ export default async function KaryaPage() {
 
   return (
     <div className="pt-28 md:pt-36 pb-16 md:pb-24">
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0">
+      <section className="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-0">
         <KaryaCatalog items={items} />
       </section>
     </div>

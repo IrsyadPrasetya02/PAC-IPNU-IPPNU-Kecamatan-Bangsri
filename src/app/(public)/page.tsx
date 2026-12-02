@@ -41,7 +41,7 @@ export default async function HomePage() {
 
       <div className="space-y-16 md:space-y-20 pt-14 md:pt-20 pb-16 md:pb-24">
         {/* 2. Tentang Kami & 3. Visi Misi */}
-        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0 space-y-10 md:space-y-12">
+        <section className="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-0 space-y-10 md:space-y-12">
           <TentangSection tentangKami={settings.tentang_kami} />
           <VisiMisiSection visi={settings.visi} misi={settings.misi} />
         </section>

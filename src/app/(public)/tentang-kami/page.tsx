@@ -20,7 +20,7 @@ export default async function TentangKamiPage() {
 
   return (
     <div className="pt-28 md:pt-36 pb-16 md:pb-24">
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0 space-y-10 md:space-y-14">
+      <section className="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-0 space-y-10 md:space-y-14">
         {/* Header Terpusat di Tengah */}
         <div className="text-center space-y-3">
           <SectionHeader

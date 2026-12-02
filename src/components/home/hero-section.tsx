@@ -17,7 +17,7 @@ export function HeroSection({ heroImageUrl }: HeroSectionProps) {
   const bgSrc = optimizeCloudinaryUrl(heroImageUrl, { width: 1600 });
 
   return (
-    <section className="relative w-full min-h-[560px] sm:min-h-[640px] lg:min-h-[700px] bg-[#061F19] rounded-b-[40px] sm:rounded-b-[58px] lg:rounded-b-[75px] overflow-hidden flex items-center justify-center px-5 pt-24 pb-16 sm:pt-28">
+    <section className="relative w-full min-h-[35rem] sm:min-h-[40rem] lg:min-h-[43.75rem] bg-[#061F19] rounded-b-[2.5rem] sm:rounded-b-[3.625rem] lg:rounded-b-[4.6875rem] overflow-hidden flex items-center justify-center px-5 pt-24 pb-16 sm:pt-28">
       <Image
         src={bgSrc}
         alt="Kegiatan Kader PAC IPNU IPPNU Kecamatan Bangsri"
@@ -39,11 +39,11 @@ export function HeroSection({ heroImageUrl }: HeroSectionProps) {
       {/* Centered Hero Content */}
       <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
         <h1 className="tracking-tight leading-[1.06]">
-          <span className="block text-4xl sm:text-6xl lg:text-[75px] font-extrabold text-white tracking-[-0.03em]">
+          <span className="block text-4xl sm:text-6xl lg:text-[4.6875rem] font-extrabold text-white tracking-[-0.03em]">
             PAC IPNU IPPNU
           </span>
           <span
-            className="block text-4xl sm:text-6xl lg:text-[75px] text-gold-400 italic mt-1"
+            className="block text-4xl sm:text-6xl lg:text-[4.6875rem] text-gold-400 italic mt-1"
             style={{ fontFamily: "var(--font-serif-italic)" }}
           >
             Kecamatan Bangsri

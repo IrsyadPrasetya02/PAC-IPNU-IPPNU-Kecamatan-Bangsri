@@ -14,16 +14,16 @@ export function VisiMisiSection({ visi, misi }: VisiMisiSectionProps) {
       <div className="md:col-span-5 relative overflow-hidden rounded-[20px] bg-forest-950 text-white p-7 sm:p-8 shadow-[var(--shadow-card)] flex flex-col justify-center">
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -right-3 -bottom-7 text-[100px] sm:text-[120px] font-extrabold italic leading-none text-emerald-600/20"
+          className="pointer-events-none select-none absolute -right-3 -bottom-7 text-[6.25rem] sm:text-[7.5rem] font-extrabold italic leading-none text-emerald-600/20"
         >
           VISI
         </span>
 
         <div className="relative z-10 space-y-4 text-center">
-          <h3 className="text-2xl sm:text-[32px] font-extrabold italic tracking-tight">
+          <h3 className="text-2xl sm:text-[2rem] font-extrabold italic tracking-tight">
             VISI
           </h3>
-          <p className="text-sm sm:text-[16px] font-semibold uppercase leading-[1.6] tracking-wide text-white/95">
+          <p className="text-sm sm:text-[1rem] font-semibold uppercase leading-[1.6] tracking-wide text-white/95">
             {visi}
           </p>
         </div>
@@ -33,13 +33,13 @@ export function VisiMisiSection({ visi, misi }: VisiMisiSectionProps) {
       <div className="md:col-span-7 relative overflow-hidden rounded-[20px] bg-emerald-800 text-white p-7 sm:p-8 shadow-[var(--shadow-card)] flex flex-col justify-center">
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -right-3 -bottom-7 text-[100px] sm:text-[120px] font-extrabold italic leading-none text-emerald-600/25"
+          className="pointer-events-none select-none absolute -right-3 -bottom-7 text-[6.25rem] sm:text-[7.5rem] font-extrabold italic leading-none text-emerald-600/25"
         >
           MISI
         </span>
 
         <div className="relative z-10 space-y-5">
-          <h3 className="text-2xl sm:text-[32px] font-extrabold italic tracking-tight text-center">
+          <h3 className="text-2xl sm:text-[2rem] font-extrabold italic tracking-tight text-center">
             MISI
           </h3>
 

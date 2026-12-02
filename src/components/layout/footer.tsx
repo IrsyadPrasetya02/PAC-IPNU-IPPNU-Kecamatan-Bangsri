@@ -25,7 +25,7 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer id="footer-contact" className="px-3 sm:px-4 pt-2 scroll-mt-6">
-      <div className="footer-glow-card relative max-w-[1404px] mx-auto rounded-[24px] sm:rounded-[26px] border border-white/12 overflow-hidden min-h-[380px] sm:min-h-[468px] p-7 sm:p-12 flex flex-col justify-between text-white">
+      <div className="footer-glow-card relative max-w-[87.75rem] mx-auto rounded-[24px] sm:rounded-[26px] border border-white/12 overflow-hidden min-h-[23.75rem] sm:min-h-[29.25rem] p-7 sm:p-12 flex flex-col justify-between text-white">
         {/* Baris Atas: Menu Navigasi (Kiri) + Ikon Sosial & Kontak Pengurus (Kanan) */}
         <div className="relative z-10 flex flex-col md:flex-row justify-between gap-10">
           {/* Navigasi Cepat */}

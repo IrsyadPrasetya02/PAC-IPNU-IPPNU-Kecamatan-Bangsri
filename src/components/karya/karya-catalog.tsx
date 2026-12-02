@@ -90,7 +90,7 @@ export function KaryaCatalog({ items }: KaryaCatalogProps) {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3">
           <SectionHeader word1="Karya" word2="Kader" highlightOn="first" />
-          <p className="text-sm sm:text-[15px] text-ink-muted max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-[0.9375rem] text-ink-muted max-w-2xl leading-relaxed">
             Kumpulan gagasan, refleksi, dan telaah kritis kader pelajar NU
             Kecamatan Bangsri dalam kategori Opini, Esai, Artikel, Kolom, dan
             Resensi.
@@ -169,7 +169,7 @@ export function KaryaCatalog({ items }: KaryaCatalogProps) {
           href={`/karya/${spotlightItem.slug}`}
           className="group grid grid-cols-1 lg:grid-cols-12 bg-surface rounded-[24px] overflow-hidden border border-line shadow-[var(--shadow-card)] hover:-translate-y-0.5 transition-all duration-300"
         >
-          <div className="lg:col-span-5 relative min-h-[230px] sm:min-h-[290px] bg-forest-950 overflow-hidden">
+          <div className="lg:col-span-5 relative min-h-[14.375rem] sm:min-h-[18.125rem] bg-forest-950 overflow-hidden">
             <Image
               src={optimizeCloudinaryUrl(spotlightItem.thumbnail_url, {
                 width: 960,
@@ -197,11 +197,11 @@ export function KaryaCatalog({ items }: KaryaCatalogProps) {
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-forest-950 group-hover:text-emerald-600 transition-colors leading-[1.24]">
+              <h2 className="text-xl sm:text-2xl lg:text-[1.75rem] font-extrabold text-forest-950 group-hover:text-emerald-600 transition-colors leading-[1.24]">
                 {spotlightItem.judul}
               </h2>
 
-              <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+              <p className="text-sm sm:text-[0.9375rem] text-ink-muted leading-relaxed">
                 {createExcerpt(spotlightItem.isi_konten, 210)}
               </p>
             </div>

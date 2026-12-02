@@ -116,16 +116,16 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
 
   return (
     <section id="kalender-section" className="px-3 sm:px-6 scroll-mt-24">
-      <div className="relative max-w-[1386px] mx-auto overflow-hidden rounded-[26px] sm:rounded-[28px] bg-gradient-to-br from-emerald-800 via-[#0F4D39] to-forest-950 text-white p-5 sm:p-10 lg:p-12 shadow-[var(--shadow-float)] border border-white/15">
+      <div className="relative max-w-[86.625rem] mx-auto overflow-hidden rounded-[26px] sm:rounded-[28px] bg-gradient-to-br from-emerald-800 via-[#0F4D39] to-forest-950 text-white p-5 sm:p-10 lg:p-12 shadow-[var(--shadow-float)] border border-white/15">
         {/* Oversized Bottom Watermark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -bottom-8 left-0 right-0 text-center text-[60px] sm:text-[112px] font-extrabold italic tracking-tight text-emerald-600/20 leading-none whitespace-nowrap"
+          className="pointer-events-none select-none absolute -bottom-8 left-0 right-0 text-center text-[3.75rem] sm:text-[7rem] font-extrabold italic tracking-tight text-emerald-600/20 leading-none whitespace-nowrap"
         >
           KALENDER KEGIATAN
         </div>
 
-        <div className="relative z-10 max-w-[1140px] mx-auto space-y-7">
+        <div className="relative z-10 max-w-[71.25rem] mx-auto space-y-7">
           {/* Header */}
           <div className="space-y-2.5">
             <SectionHeader
@@ -154,7 +154,7 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <h3 className="text-base sm:text-lg font-extrabold min-w-[150px] text-center">
+                  <h3 className="text-base sm:text-lg font-extrabold min-w-[9.375rem] text-center">
                     {getNamaBulanTahun(viewYear, viewMonth0)}
                   </h3>
                   <button
@@ -233,7 +233,7 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
             </div>
 
             {/* Kanan: Container Deskripsi Kegiatan */}
-            <div className="lg:col-span-5 bg-surface text-forest-950 rounded-[20px] p-6 sm:p-8 border border-line shadow-xl flex flex-col justify-between min-h-[290px]">
+            <div className="lg:col-span-5 bg-surface text-forest-950 rounded-[20px] p-6 sm:p-8 border border-line shadow-xl flex flex-col justify-between min-h-[18.125rem]">
               {activeEvent ? (
                 <>
                   <div className="space-y-4">

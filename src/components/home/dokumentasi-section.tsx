@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 import { SectionHeader } from "@/components/layout/section-header";
@@ -62,15 +62,122 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
     };
   }, [activeAlbum, activePhotos.length]);
 
-  // Gandakan array minimal 2x agar animasi translateX(-50%) berjalan tanpa putus
-  const baseList =
-    albums.length > 0 && albums.length < 4 ? [...albums, ...albums] : albums;
-  const marqueeItems = [...baseList, ...baseList];
+  // ====== Carousel center-mode: kartu bergantian menjadi fokus tiap 3 detik ======
+  // Duplikasi 2x agar perpindahan antar ujung daftar tetap mulus tanpa "teleport".
+  const loopItems = albums.length > 1 ? [...albums, ...albums] : albums;
+  const total = loopItems.length;
+  const half = Math.floor(total / 2);
+  // Tampilkan 5 kartu jika koleksi cukup; jika kurang, 3 kartu agar tidak ada duplikat.
+  const visibleRadius = albums.length >= 5 ? 2 : 1;
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragX, setDragX] = useState(0);
+
+  const swipeRef = useRef<{
+    pointerId: number | null;
+    startX: number;
+    startY: number;
+    lockedAxis: "x" | "y" | null;
+    didSwipe: boolean;
+  }>({
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    lockedAxis: null,
+    didSwipe: false,
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (total <= 1 || paused || isDragging || activeAlbum || reduceMotion) return;
+
+    const id = window.setInterval(() => {
+      setActiveIndex((i) => (i + 1) % total);
+    }, 2500);
+
+    return () => window.clearInterval(id);
+  }, [total, paused, isDragging, activeAlbum, reduceMotion]);
+
+  function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (total <= 1) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    swipeRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lockedAxis: null,
+      didSwipe: false,
+    };
+  }
+
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const state = swipeRef.current;
+    if (state.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - state.startX;
+    const dy = e.clientY - state.startY;
+
+    if (state.lockedAxis === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        state.lockedAxis = "x";
+        state.didSwipe = true;
+        setIsDragging(true);
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+      } else {
+        state.lockedAxis = "y";
+        return;
+      }
+    }
+
+    if (state.lockedAxis === "x") {
+      setDragX(dx);
+    }
+  }
+
+  function finishSwipe(e: React.PointerEvent<HTMLDivElement>) {
+    const state = swipeRef.current;
+    if (state.pointerId !== e.pointerId) return;
+
+    if (state.lockedAxis === "x") {
+      const dx = e.clientX - state.startX;
+      if (dx < -40) {
+        setActiveIndex((i) => (i + 1) % total);
+      } else if (dx > 40) {
+        setActiveIndex((i) => (i - 1 + total) % total);
+      }
+      if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    state.pointerId = null;
+    state.lockedAxis = null;
+    setIsDragging(false);
+    setDragX(0);
+
+    if (state.didSwipe) {
+      window.setTimeout(() => {
+        swipeRef.current.didSwipe = false;
+      }, 50);
+    }
+  }
 
   return (
-    <section id="dokumentasi-section" className="space-y-9 overflow-hidden">
+    <section id="dokumentasi-section" className="space-y-9 overflow-x-clip">
       {/* Centered Themed Header */}
-      <div className="max-w-[1200px] mx-auto px-4 text-center space-y-3">
+      <div className="max-w-[75rem] mx-auto px-4 text-center space-y-3">
         <SectionHeader
           word1="Dokumentasi"
           word2="Kegiatan"
@@ -83,11 +190,31 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
         </p>
       </div>
 
-      {/* Auto-Scrolling Staggered Editorial Cards (Pause on Hover / Focus) */}
-      <div className="doc-marquee-wrap relative py-3">
-        <div className="doc-marquee-track items-center gap-6 px-3">
-          {marqueeItems.map((album, idx) => {
-            const isFeatured = idx % 2 === 1;
+      {/* Center-Mode Carousel: kartu bergantian menuju posisi fokus tiap 2,5 detik */}
+      <div className="relative">
+        <div
+          className="relative mx-auto h-[22rem] w-full sm:h-[26rem] touch-pan-y select-none [--card-h:20rem] [--card-w:16rem] sm:[--card-h:24rem] sm:[--card-w:19rem]"
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setPaused(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") setPaused(false);
+          }}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishSwipe}
+          onPointerCancel={finishSwipe}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Dokumentasi kegiatan"
+        >
+          {loopItems.map((album, idx) => {
+            const offset =
+              total > 0 ? ((idx - activeIndex + total + half) % total) - half : 0;
+            const isActive = offset === 0;
+            const isVisible = Math.abs(offset) <= visibleRadius;
             const photoCount = Math.max(1, album.foto_urls?.length || 1);
             const coverSrc = optimizeCloudinaryUrl(album.cover_url, {
               width: 800,
@@ -97,40 +224,62 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
             return (
               <article
                 key={`${album.id}-${idx}`}
-                onClick={() => openLightbox(album)}
+                onClick={() => {
+                  if (swipeRef.current.didSwipe) {
+                    swipeRef.current.didSwipe = false;
+                    return;
+                  }
+                  openLightbox(album);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     openLightbox(album);
                   }
                 }}
-                tabIndex={0}
+                tabIndex={isVisible ? 0 : -1}
+                aria-hidden={!isVisible}
                 role="button"
                 aria-label={`Buka galeri dokumentasi ${album.nama_kegiatan}`}
                 className={cn(
-                  "group relative shrink-0 bg-[#051612] border overflow-hidden cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800",
-                  isFeatured
-                    ? "w-[280px] sm:w-[336px] h-[390px] sm:h-[434px] rounded-[22px] shadow-[var(--shadow-elevated)] border-white/20"
-                    : "w-[248px] sm:w-[292px] h-[334px] sm:h-[366px] rounded-[20px] shadow-[var(--shadow-card)] border-white/15"
+                  "group absolute left-1/2 top-1/2 w-[var(--card-w)] h-[var(--card-h)] overflow-hidden rounded-[20px] bg-[#051612] cursor-grab active:cursor-grabbing select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800",
+                  isActive
+                    ? "shadow-[var(--shadow-elevated)]"
+                    : "shadow-[var(--shadow-card)]"
                 )}
+                style={{
+                  transform: `translate(-50%, -50%) translateX(calc(${offset} * (var(--card-w) * 0.94 + 5px) + ${dragX}px)) scale(${isActive ? 1 : 0.88})`,
+                  zIndex: isActive ? 30 : 20 - Math.abs(offset),
+                  opacity: isVisible ? (isActive ? 1 : 0.8) : 0,
+                  pointerEvents: isVisible ? "auto" : "none",
+                  transition:
+                    reduceMotion || isDragging
+                      ? "none"
+                      : "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease, box-shadow 700ms ease",
+                }}
               >
                 <Image
                   src={coverSrc}
                   alt={album.nama_kegiatan}
                   fill
-                  sizes="(max-width: 640px) 280px, 340px"
-                  className="object-cover opacity-50 group-hover:scale-105 group-hover:opacity-65 transition-all duration-500"
+                  draggable={false}
+                  sizes="(max-width: 640px) 260px, 320px"
+                  className={cn(
+                    "object-cover transition-all duration-700 group-hover:scale-105",
+                    isActive
+                      ? "opacity-100"
+                      : "opacity-90 group-hover:opacity-100"
+                  )}
                 />
 
-                {/* Studio Radial Glow & Dark Vignette */}
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(28,135,93,0.34),transparent_70%)] pointer-events-none" />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#04120E]/65 via-[#072019]/15 to-[#03100D]/96 pointer-events-none" />
+                {/* Subtle Thin Dark Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#04120E]/15 via-transparent to-[#03100D]/45 pointer-events-none" />
 
                 {/* Featured Crosshair Star Detail */}
-                {isFeatured ? (
+                {isActive ? (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-5 right-5 w-20 h-20 flex items-center justify-center opacity-50"
+                    className="pointer-events-none absolute top-4 right-4 w-16 h-16 flex items-center justify-center opacity-60"
                   >
                     <div className="absolute w-full h-px bg-white/40" />
                     <div className="absolute h-full w-px bg-white/40" />
@@ -143,36 +292,32 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
                   <div>
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#061A15]/65 backdrop-blur-xs border text-[9px] font-bold tracking-wider uppercase",
-                        isFeatured
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#061A15]/65 backdrop-blur-xs border text-[10px] font-bold",
+                        isActive
                           ? "border-gold-500/45 text-gold-400"
                           : "border-white/30 text-white/90"
                       )}
                     >
-                      <Images className="w-3 h-3" />
-                      <span>{photoCount} Foto Kegiatan</span>
+                      <Images className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span aria-hidden="true">{photoCount}</span>
+                      <span className="sr-only">{photoCount} foto kegiatan</span>
                     </span>
                   </div>
 
-                  <div className="flex items-end justify-between gap-3">
+                  <div className="flex items-end justify-between gap-3 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                     <h3
                       className={cn(
                         "font-semibold text-white leading-[1.14] line-clamp-2",
-                        isFeatured
-                          ? "text-xl sm:text-[24px]"
-                          : "text-lg sm:text-[20px]"
+                        isActive
+                          ? "text-xl sm:text-[1.5rem]"
+                          : "text-lg sm:text-[1.25rem]"
                       )}
                     >
                       {album.nama_kegiatan}
                     </h3>
-                    <p className="text-[10px] text-white/75 leading-[1.38] max-w-[116px] shrink-0 text-right sm:text-left">
-                      {dateStr ? `${dateStr}` : "Dokumentasi"}
-                      {album.deskripsi ? (
-                        <span className="block text-white/60 line-clamp-2">
-                          {album.deskripsi}
-                        </span>
-                      ) : null}
-                    </p>
+                    <span className="shrink-0 text-right text-[10px] font-medium leading-tight text-white/90">
+                      {dateStr || "Dokumentasi"}
+                    </span>
                   </div>
                 </div>
               </article>

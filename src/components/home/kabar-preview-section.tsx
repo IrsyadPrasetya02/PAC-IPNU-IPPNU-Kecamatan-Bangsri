@@ -16,7 +16,7 @@ interface KabarPreviewSectionProps {
  */
 export function KabarPreviewSection({ items }: KabarPreviewSectionProps) {
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0 space-y-7">
+    <section className="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-0 space-y-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <SectionHeader word1="Kabar" word2="Terbaru" highlightOn="first" />
 

@@ -24,7 +24,7 @@ export function KaryaCard({ item }: KaryaCardProps) {
           </span>
         </div>
 
-        <h3 className="text-[17px] font-extrabold text-forest-950 group-hover:text-emerald-600 transition-colors leading-[1.3]">
+        <h3 className="text-[1.0625rem] font-extrabold text-forest-950 group-hover:text-emerald-600 transition-colors leading-[1.3]">
           {item.judul}
         </h3>
 

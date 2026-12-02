@@ -39,7 +39,7 @@ export function PublicNavbar() {
   return (
     <>
       {/* ==================== DESKTOP FLOATING PILL NAVBAR (>= 768px) ==================== */}
-      <header className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.5rem)] max-w-[1200px] justify-center pointer-events-none">
+      <header className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.5rem)] max-w-[75rem] justify-center pointer-events-none">
         <nav
           aria-label="Navigasi Utama Desktop"
           className="pointer-events-auto w-full rounded-full bg-white/92 backdrop-blur-md border border-line shadow-[var(--shadow-float)] px-5 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center"
@@ -102,7 +102,7 @@ export function PublicNavbar() {
       {/* ==================== MOBILE FLOATING BOTTOM NAVIGATION BAR (< 768px) ==================== */}
       <nav
         aria-label="Navigasi Utama Mobile"
-        className="md:hidden fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[400px]"
+        className="md:hidden fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[25rem]"
       >
         <div className="rounded-full bg-white/94 backdrop-blur-xl border border-line shadow-[var(--shadow-float)] p-1.5 grid grid-cols-5 gap-1">
           {NAV_ITEMS.map((item) => {
@@ -148,7 +148,7 @@ export function PublicNavbar() {
 export function PublicNavbarFallback() {
   return (
     <>
-      <header className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.5rem)] max-w-[1200px] justify-center pointer-events-none">
+      <header className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.5rem)] max-w-[75rem] justify-center pointer-events-none">
         <div className="w-full rounded-full bg-white/92 backdrop-blur-md border border-line shadow-[var(--shadow-float)] px-5 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center">
           <div className="justify-self-start pr-2">
             <BrandLogos size={36} />

@@ -19,7 +19,7 @@ export function KabarCard({ item }: KabarCardProps) {
       className="group bg-surface rounded-[20px] overflow-hidden border border-line shadow-[var(--shadow-card)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
     >
       <div>
-        <div className="relative h-44 sm:h-[184px] overflow-hidden bg-forest-950">
+        <div className="relative h-44 sm:h-[11.5rem] overflow-hidden bg-forest-950">
           <Image
             src={thumbSrc}
             alt={item.judul}

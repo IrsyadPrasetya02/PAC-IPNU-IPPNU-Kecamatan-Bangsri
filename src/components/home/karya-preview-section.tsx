@@ -16,7 +16,7 @@ interface KaryaPreviewSectionProps {
  */
 export function KaryaPreviewSection({ items }: KaryaPreviewSectionProps) {
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-0 space-y-7">
+    <section className="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-0 space-y-7">
       <div className="text-center space-y-2.5">
         <SectionHeader word1="Karya" align="center" />
         <p className="text-xs sm:text-sm text-ink-muted max-w-xl mx-auto">

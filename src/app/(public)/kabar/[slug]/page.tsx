@@ -97,7 +97,7 @@ async function KabarArticleContent({
           </div>
 
           {/* Judul Berita */}
-          <h1 className="text-2xl sm:text-3xl md:text-[38px] font-extrabold text-forest-950 leading-[1.18] tracking-[-0.02em]">
+          <h1 className="text-2xl sm:text-3xl md:text-[2.375rem] font-extrabold text-forest-950 leading-[1.18] tracking-[-0.02em]">
             {kabar.judul}
           </h1>
 
@@ -139,7 +139,7 @@ async function KabarArticleContent({
 
       {/* Rekomendasi Berita Terbaru Lainnya (PRD Bagian 4.4) */}
       {recommendations.length > 0 ? (
-        <section className="max-w-[1200px] mx-auto space-y-6 pt-4 border-t border-line">
+        <section className="max-w-[75rem] mx-auto space-y-6 pt-4 border-t border-line">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-xl sm:text-2xl font-extrabold text-forest-950">
               Rekomendasi Berita Terbaru Lainnya

@@ -70,6 +70,17 @@
 
 html {
   scroll-behavior: smooth;
+  /* Warna kanvas saat overscroll = warna dasar hero (bukan putih) */
+  background-color: #061F19;
+  /* contain: cegah scroll chaining tanpa mematikan pull-to-refresh Chrome Android */
+  overscroll-behavior-y: contain;
+}
+
+/* Emulasi tampilan setara zoom browser 90% pada desktop */
+@media (min-width: 1024px) {
+  html {
+    font-size: 90%;
+  }
 }
 
 body {
@@ -83,27 +94,6 @@ body {
 .hero-dots {
   background-image: radial-gradient(rgba(167, 243, 208, 0.18) 1.2px, transparent 1.2px);
   background-size: 38px 38px;
-}
-
-/* Infinite Horizontal Auto-Scroll Marquee (Section Dokumentasi Kegiatan) */
-@keyframes doc-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.doc-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: doc-marquee 34s linear infinite;
-}
-
-.doc-marquee-wrap:hover .doc-marquee-track,
-.doc-marquee-wrap:focus-within .doc-marquee-track {
-  animation-play-state: paused;
 }
 
 /* Signature Multi-Layer Emerald + Warm Gold Footer Glow */
