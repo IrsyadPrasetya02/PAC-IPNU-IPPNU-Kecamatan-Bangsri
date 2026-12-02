@@ -84,6 +84,6 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     youtube: "https://youtube.com",
     tiktok: "https://tiktok.com",
   },
-  updated_at: new Date().toISOString(),
+  updated_at: "2026-12-01T00:00:00.000Z",
 };
 

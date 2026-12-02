@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { createClient as createStatelessClient } from "@supabase/supabase-js";
+import { cacheLife, cacheTag } from "next/cache";
 import { cookies } from "next/headers";
 import { isSupabaseConfigured } from "./client";
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from "@/types/database";
@@ -53,6 +54,8 @@ export async function createAdminServerSupabase() {
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   "use cache";
+  cacheLife("minutes");
+  cacheTag("site-settings");
   const supabase = createPublicSupabase();
   if (!supabase) {
     return DEFAULT_SITE_SETTINGS;
