@@ -14,7 +14,7 @@ export default async function PublicLayout({
   const settings = await getSiteSettings();
 
   return (
-    <div className="min-h-screen flex flex-col pb-28 md:pb-5">
+    <div className="min-h-screen flex flex-col pb-28 md:pb-4">
       <Suspense fallback={<PublicNavbarFallback />}>
         <PublicNavbar />
       </Suspense>

@@ -111,9 +111,9 @@ body {
 /* Signature Multi-Layer Emerald + Warm Gold Footer Glow */
 .footer-glow-card {
   background:
-    radial-gradient(ellipse 68% 78% at 86% 96%, rgba(250, 204, 21, 0.44) 0%, rgba(202, 138, 4, 0.20) 45%, rgba(5, 17, 14, 0) 100%),
-    radial-gradient(ellipse 58% 70% at 42% 98%, rgba(28, 135, 93, 0.36) 0%, rgba(5, 17, 14, 0) 100%),
-    linear-gradient(132deg, #050E0C 0%, #071A15 32%, #0F4A36 64%, #8C6514 88%, #EAB308 100%);
+    radial-gradient(ellipse 46% 70% at 90% 98%, rgba(234, 179, 8, 0.58) 0%, rgba(190, 138, 12, 0.28) 40%, rgba(8, 30, 24, 0) 76%),
+    radial-gradient(ellipse 50% 80% at 44% 94%, rgba(22, 114, 82, 0.55) 0%, rgba(13, 70, 51, 0.24) 46%, rgba(6, 20, 16, 0) 80%),
+    linear-gradient(144deg, #050E0B 0%, #071813 44%, #0C3629 70%, #145840 85%, #8D7015 100%);
 }
 
 /* Hide Scrollbar Utility (Filter Chips Mobile) */

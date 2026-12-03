@@ -6,8 +6,10 @@ interface FooterProps {
 }
 
 /**
- * Komponen Global Footer sesuai rancangan FigCraft & PRD Bagian 3.3.
- * Memiliki `id="footer-contact"` sebagai target smooth-scroll dari tombol menu Contact.
+ * Komponen Global Footer:
+ * - Background full-bleed melebar penuh seperti Hero Banner (rounded top, flush edges).
+ * - Konten navigasi & kontak tetap berada di dalam container max-w-[75rem].
+ * - Watermark monumental 2 baris berukuran besar di belakang konten bawah.
  */
 export function Footer({ settings }: FooterProps) {
   const email = settings.contact_email || "pacipnuippnubangsri@gmail.com";
@@ -24,12 +26,25 @@ export function Footer({ settings }: FooterProps) {
   const ttUrl = settings.social_links?.tiktok || "https://tiktok.com";
 
   return (
-    <footer id="footer-contact" className="px-3 sm:px-4 pt-2 scroll-mt-6">
-      <div className="footer-glow-card relative max-w-[87.75rem] mx-auto rounded-[1.5rem] sm:rounded-[1.625rem] border border-white/12 overflow-hidden min-h-[23.75rem] sm:min-h-[29.25rem] p-7 sm:p-12 flex flex-col justify-between text-white">
-        {/* Baris Atas: Menu Navigasi (Kiri) + Ikon Sosial & Kontak Pengurus (Kanan) */}
-        <div className="relative z-10 flex flex-col md:flex-row justify-between gap-10">
+    <footer
+      id="footer-contact"
+      className="w-full px-3 sm:px-4 pt-2 scroll-mt-6"
+    >
+      <div className="footer-glow-card relative w-full mx-auto overflow-hidden rounded-[1.5rem] sm:rounded-[1.625rem] border border-white/12 min-h-[19rem] sm:min-h-[21rem] lg:min-h-[22.5rem] py-8 sm:py-10 lg:py-11 text-white">
+        {/* Monumental 2-Line Translucent Watermark ('PAC IPNU IPPNU / KEC. BANGSRI') */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-2 sm:inset-x-4 bottom-2 sm:bottom-3 text-center font-bold tracking-[-0.03em] leading-[0.89] text-white/[0.19] whitespace-nowrap"
+          style={{ fontSize: "clamp(2.2rem, 10.6vw, 13rem)" }}
+        >
+          <span className="block">PAC IPNU IPPNU</span>
+          <span className="block">KEC. BANGSRI</span>
+        </div>
+
+        {/* Konten Footer Terpusat (tidak ikut melebar melewati container utama) */}
+        <div className="relative z-10 max-w-[75rem] mx-auto px-5 sm:px-6 lg:px-0 flex flex-col md:flex-row justify-between gap-8">
           {/* Navigasi Cepat */}
-          <ul className="space-y-3 text-base sm:text-lg font-medium">
+          <ul className="space-y-2.5 text-sm sm:text-[0.9375rem] font-medium">
             <li>
               <Link href="/" className="hover:text-gold-400 transition-colors">
                 Home
@@ -66,7 +81,7 @@ export function Footer({ settings }: FooterProps) {
           </ul>
 
           {/* Sosial Media & Contact Person */}
-          <div className="md:text-right space-y-5">
+          <div className="md:text-right space-y-4">
             <div className="flex items-center md:justify-end gap-3.5">
               {/* WhatsApp */}
               <a
@@ -74,7 +89,7 @@ export function Footer({ settings }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp PAC IPNU IPPNU Bangsri"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors"
               >
                 <svg
                   className="w-5 h-5"
@@ -96,7 +111,7 @@ export function Footer({ settings }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram PAC IPNU IPPNU Bangsri"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors"
               >
                 <svg
                   className="w-5 h-5"
@@ -119,7 +134,7 @@ export function Footer({ settings }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube PAC IPNU IPPNU Bangsri"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors"
               >
                 <svg
                   className="w-5 h-5"
@@ -141,7 +156,7 @@ export function Footer({ settings }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok PAC IPNU IPPNU Bangsri"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors"
               >
                 <svg
                   className="w-4 h-4"
@@ -158,7 +173,7 @@ export function Footer({ settings }: FooterProps) {
               </a>
             </div>
 
-            <div className="space-y-1.5 text-xs sm:text-sm text-white/90">
+            <div className="space-y-1.5 text-xs sm:text-[0.8125rem] text-white/90">
               <p>
                 E-mail:{" "}
                 <a
@@ -182,18 +197,7 @@ export function Footer({ settings }: FooterProps) {
             </div>
           </div>
         </div>
-
-        {/* Monumental 2-Line Translucent Wordmark ('PAC IPNU IPPNU / KEC. BANGSRI') */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none text-center font-bold tracking-[-0.04em] leading-[0.94] text-white/[0.19] pt-8 sm:pt-4 -mb-2"
-          style={{ fontSize: "clamp(2.2rem, 9.6vw, 10.6rem)" }}
-        >
-          <span className="block">PAC IPNU IPPNU</span>
-          <span className="block">KEC. BANGSRI</span>
-        </div>
       </div>
     </footer>
   );
 }
-
