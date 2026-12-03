@@ -191,15 +191,17 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
       </div>
 
       {/* Center-Mode Carousel: kartu bergantian menuju posisi fokus tiap 2,5 detik */}
-      <div className="relative">
+      <div
+        className="relative group/carousel"
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setPaused(true);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") setPaused(false);
+        }}
+      >
         <div
           className="relative mx-auto h-[22rem] w-full sm:h-[26rem] touch-pan-y select-none [--card-h:20rem] [--card-w:16rem] sm:[--card-h:24rem] sm:[--card-w:19rem]"
-          onPointerEnter={(e) => {
-            if (e.pointerType === "mouse") setPaused(true);
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType === "mouse") setPaused(false);
-          }}
           onFocusCapture={() => setPaused(true)}
           onBlurCapture={() => setPaused(false)}
           onPointerDown={handlePointerDown}
@@ -324,6 +326,28 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
             );
           })}
         </div>
+
+        {/* Tombol Next/Prev Dekstop (muncul saat kursor diarahkan ke carousel) */}
+        {total > 1 ? (
+          <>
+            <button
+              type="button"
+              onClick={() => setActiveIndex((i) => (i - 1 + total) % total)}
+              aria-label="Dokumentasi Sebelumnya"
+              className="hidden md:flex absolute left-4 lg:left-7 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-forest-950/75 hover:bg-emerald-800 text-white backdrop-blur-md border border-white/20 shadow-lg items-center justify-center opacity-0 pointer-events-none group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto group-focus-within/carousel:opacity-100 group-focus-within/carousel:pointer-events-auto transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveIndex((i) => (i + 1) % total)}
+              aria-label="Dokumentasi Berikutnya"
+              className="hidden md:flex absolute right-4 lg:right-7 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-forest-950/75 hover:bg-emerald-800 text-white backdrop-blur-md border border-white/20 shadow-lg items-center justify-center opacity-0 pointer-events-none group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto group-focus-within/carousel:opacity-100 group-focus-within/carousel:pointer-events-auto transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </>
+        ) : null}
       </div>
 
       {/* ==================== MODAL LIGHTBOX GALERI KEGIATAN ==================== */}
