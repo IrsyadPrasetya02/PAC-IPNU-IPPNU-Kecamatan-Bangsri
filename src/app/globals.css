@@ -81,16 +81,16 @@ html[data-top-hero="true"] {
   background-color: #061F19;
 }
 
-/* Penyesuaian skala proporsional agar di zoom browser 100% setara tampilan proporsional 90% */
+/* Penyesuaian skala proporsional agar di zoom browser 100% pas setara +10% dari skala sebelumnya */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   html {
-    font-size: 87.5%;
+    font-size: 95%;
   }
 }
 
 @media (min-width: 1024px) {
   html {
-    font-size: 81.25%;
+    font-size: 90%;
   }
 }
 
