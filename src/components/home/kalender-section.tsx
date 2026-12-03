@@ -117,16 +117,16 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
   return (
     <section id="kalender-section" className="px-3 sm:px-6 scroll-mt-24">
       <div
-        className="relative max-w-[86.625rem] mx-auto overflow-hidden rounded-[1.625rem] sm:rounded-[1.75rem] text-white px-5 pt-7 pb-14 sm:px-10 sm:pt-10 sm:pb-20 lg:px-12 lg:pt-11 lg:pb-24 shadow-[var(--shadow-float)] border border-white/15"
+        className="relative max-w-[86.625rem] mx-auto overflow-hidden rounded-[1.625rem] sm:rounded-[1.75rem] text-white px-5 pt-7 pb-[2.5625rem] sm:px-10 sm:pt-10 sm:pb-[3.875rem] lg:px-12 lg:pt-11 lg:pb-[4.875rem] shadow-[var(--shadow-float)] border border-white/15"
         style={{
           background:
-            "linear-gradient(102deg, #09251E 0%, #0D3C2F 34%, #12563F 64%, #145F46 100%)",
+            "linear-gradient(102deg, #09251E 0%, #0D3C2F 18%, #12563F 42%, #145F46 100%)",
         }}
       >
         {/* Oversized Bottom Watermark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-2 sm:bottom-3 left-0 right-0 text-center font-extrabold italic tracking-[0.015em] text-[#114F3B]/55 leading-[0.88] whitespace-nowrap"
+          className="pointer-events-none select-none absolute -bottom-2 sm:-bottom-3.5 lg:-bottom-5 left-0 right-0 text-center font-extrabold italic tracking-[0.015em] text-[#114F3B]/55 leading-none whitespace-nowrap"
           style={{ fontSize: "clamp(1.95rem, 8.1vw, 7.25rem)" }}
         >
           KALENDER KEGIATAN
