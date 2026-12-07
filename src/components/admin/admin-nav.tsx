@@ -89,15 +89,15 @@ export function AdminSidebarNav() {
   );
 }
 
-export function AdminMobileTabNav() {
+export function AdminMobileBottomNav() {
   const pathname = usePathname();
 
   return (
     <nav
       aria-label="Menu Modul Admin Mobile"
-      className="lg:hidden border-b border-line bg-surface px-3 py-2 overflow-x-auto no-scrollbar"
+      className="lg:hidden fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[26rem]"
     >
-      <div className="flex items-center gap-1.5 min-w-max">
+      <div className="rounded-full bg-white/94 backdrop-blur-xl border border-line shadow-[var(--shadow-float)] p-1.5 grid grid-cols-6 gap-1">
         {ADMIN_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = isItemActive(pathname, item.href, item.exact);
@@ -105,20 +105,17 @@ export function AdminMobileTabNav() {
             <Link
               key={item.href}
               href={item.href}
+              title={item.label}
+              aria-label={item.label}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs transition-colors whitespace-nowrap",
+                "flex items-center justify-center h-11 rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800",
                 active
-                  ? "bg-emerald-800 text-white font-bold"
-                  : "bg-canvas text-ink-muted font-semibold hover:text-forest-950"
+                  ? "bg-emerald-800 text-gold-400 shadow-xs"
+                  : "text-ink-muted hover:text-forest-950 hover:bg-canvas"
               )}
             >
-              <Icon
-                className={cn(
-                  "w-3.5 h-3.5",
-                  active ? "text-gold-400" : "text-ink-subtle"
-                )}
-              />
-              <span>{item.label}</span>
+              <Icon className="w-[1.125rem] h-[1.125rem]" strokeWidth={2.2} />
             </Link>
           );
         })}

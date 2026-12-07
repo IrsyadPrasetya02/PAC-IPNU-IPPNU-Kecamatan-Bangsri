@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ExternalLink, LogOut, ShieldCheck } from "lucide-react";
 import { logoutAdminAction } from "@/app/admin/actions";
 import {
-  AdminMobileTabNav,
+  AdminMobileBottomNav,
   AdminSidebarNav,
 } from "@/components/admin/admin-nav";
 import { BrandLogos } from "@/components/layout/brand-logos";
@@ -20,25 +20,25 @@ async function AdminProtectedShell({
     <div className="min-h-screen flex flex-col">
       {/* Top Header Admin Panel */}
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md">
-        <div className="max-w-[84rem] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-[84rem] mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5 sm:gap-4">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 rounded-lg"
+            className="min-w-0 inline-flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 rounded-lg"
           >
-            <BrandLogos size={30} />
-            <div className="leading-tight">
-              <span className="block text-sm font-extrabold text-forest-950">
+            <BrandLogos size={26} className="gap-1.5 sm:gap-2" />
+            <div className="min-w-0 leading-tight">
+              <span className="block text-xs sm:text-sm font-extrabold text-forest-950 truncate">
                 Admin Panel
               </span>
-              <span className="block text-[0.6875rem] font-medium text-ink-subtle">
+              <span className="hidden sm:block text-[0.6875rem] font-medium text-ink-subtle truncate">
                 PAC IPNU IPPNU Kec. Bangsri
               </span>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="hidden sm:inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-forest-950 border border-emerald-800/15">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-800" />
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <div className="hidden md:inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-forest-950 border border-emerald-800/15">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-800 shrink-0" />
               <span className="max-w-[14rem] truncate">{user.email}</span>
             </div>
 
@@ -46,30 +46,29 @@ async function AdminProtectedShell({
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-xs font-bold text-ink-muted hover:text-forest-950 hover:border-emerald-800/30 transition-colors"
+              aria-label="Lihat Situs Publik"
+              title="Lihat Situs Publik"
+              className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 rounded-full border border-line bg-canvas text-xs font-bold text-ink-muted hover:text-forest-950 hover:border-emerald-800/30 transition-colors"
             >
-              <span>Lihat Situs</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Lihat Situs</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </Link>
 
             <form action={logoutAdminAction}>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-full bg-forest-950 hover:bg-emerald-800 text-white px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-forest-950 hover:bg-emerald-800 text-white px-3 sm:px-3.5 py-2 sm:py-1.5 text-xs font-bold transition-colors cursor-pointer"
               >
-                <LogOut className="w-3.5 h-3.5 text-gold-400" />
+                <LogOut className="w-3.5 h-3.5 text-gold-400 shrink-0" />
                 <span>Keluar</span>
               </button>
             </form>
           </div>
         </div>
-
-        {/* Navigasi Modul Horizontal di Mobile/Tablet */}
-        <AdminMobileTabNav />
       </header>
 
       {/* Workspace 2 Kolom: Sidebar Desktop + Konten Modul */}
-      <div className="flex-1 max-w-[84rem] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-[15.5rem_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
+      <div className="flex-1 max-w-[84rem] w-full mx-auto px-4 sm:px-6 pt-6 pb-24 sm:pt-8 lg:pb-8 grid grid-cols-1 lg:grid-cols-[15.5rem_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
         <aside className="hidden lg:block sticky top-24 rounded-2xl bg-surface border border-line p-3.5 shadow-[var(--shadow-card)] space-y-4">
           <div className="px-2.5 pt-1">
             <span className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-ink-subtle">
@@ -81,6 +80,9 @@ async function AdminProtectedShell({
 
         <main className="min-w-0">{children}</main>
       </div>
+
+      {/* Floating Bottom Icon Navigation khusus Mobile/Tablet (< lg) */}
+      <AdminMobileBottomNav />
     </div>
   );
 }

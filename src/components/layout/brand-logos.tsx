@@ -14,7 +14,12 @@ interface BrandLogosProps {
 export function BrandLogos({ size = 36, className }: BrandLogosProps) {
   const sizeRem = `${size / 16}rem`;
   return (
-    <span className={cn("inline-flex items-center gap-2 select-none", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-2 shrink-0 select-none",
+        className
+      )}
+    >
       <Image
         src="/images/logo-ipnu.png"
         alt="Logo IPNU"
@@ -22,7 +27,7 @@ export function BrandLogos({ size = 36, className }: BrandLogosProps) {
         height={size}
         priority
         style={{ width: sizeRem, height: sizeRem }}
-        className="object-contain transition-transform duration-200 group-hover:scale-105"
+        className="shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
       />
       <Image
         src="/images/logo-ippnu.png"
@@ -31,7 +36,7 @@ export function BrandLogos({ size = 36, className }: BrandLogosProps) {
         height={size}
         priority
         style={{ width: sizeRem, height: sizeRem }}
-        className="object-contain transition-transform duration-200 group-hover:scale-105"
+        className="shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
       />
     </span>
   );
