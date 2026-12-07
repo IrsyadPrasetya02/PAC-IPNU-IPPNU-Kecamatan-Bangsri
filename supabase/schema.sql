@@ -113,8 +113,12 @@ CREATE TRIGGER set_kabar_updated_at
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ============================================================================
--- KEAMANAN DATABASE: ROW LEVEL SECURITY (RLS) — PRD Bagian 6.2
+-- KEAMANAN DATABASE: GRANT HAK AKSES & ROW LEVEL SECURITY (RLS) — PRD Bagian 6.2
 -- ============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.site_settings, public.kegiatan, public.dokumentasi, public.karya, public.kabar TO anon;
+GRANT ALL PRIVILEGES ON public.site_settings, public.kegiatan, public.dokumentasi, public.karya, public.kabar TO authenticated;
+
 ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.kegiatan ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.dokumentasi ENABLE ROW LEVEL SECURITY;
@@ -122,56 +126,66 @@ ALTER TABLE public.karya ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.kabar ENABLE ROW LEVEL SECURITY;
 
 -- Public (anon & authenticated): SELECT
+DROP POLICY IF EXISTS "Public read site_settings" ON public.site_settings;
 CREATE POLICY "Public read site_settings"
   ON public.site_settings FOR SELECT
   TO anon, authenticated
   USING (true);
 
+DROP POLICY IF EXISTS "Public read kegiatan" ON public.kegiatan;
 CREATE POLICY "Public read kegiatan"
   ON public.kegiatan FOR SELECT
   TO anon, authenticated
   USING (true);
 
+DROP POLICY IF EXISTS "Public read dokumentasi" ON public.dokumentasi;
 CREATE POLICY "Public read dokumentasi"
   ON public.dokumentasi FOR SELECT
   TO anon, authenticated
   USING (true);
 
+DROP POLICY IF EXISTS "Public read published karya" ON public.karya;
 CREATE POLICY "Public read published karya"
   ON public.karya FOR SELECT
   TO anon
   USING (is_published = true);
 
+DROP POLICY IF EXISTS "Public read published kabar" ON public.kabar;
 CREATE POLICY "Public read published kabar"
   ON public.kabar FOR SELECT
   TO anon
   USING (is_published = true);
 
 -- Admin (authenticated): Full SELECT, INSERT, UPDATE, DELETE pada seluruh tabel
+DROP POLICY IF EXISTS "Admin full access site_settings" ON public.site_settings;
 CREATE POLICY "Admin full access site_settings"
   ON public.site_settings FOR ALL
   TO authenticated
   USING (true)
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Admin full access kegiatan" ON public.kegiatan;
 CREATE POLICY "Admin full access kegiatan"
   ON public.kegiatan FOR ALL
   TO authenticated
   USING (true)
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Admin full access dokumentasi" ON public.dokumentasi;
 CREATE POLICY "Admin full access dokumentasi"
   ON public.dokumentasi FOR ALL
   TO authenticated
   USING (true)
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Admin full access karya" ON public.karya;
 CREATE POLICY "Admin full access karya"
   ON public.karya FOR ALL
   TO authenticated
   USING (true)
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Admin full access kabar" ON public.kabar;
 CREATE POLICY "Admin full access kabar"
   ON public.kabar FOR ALL
   TO authenticated
