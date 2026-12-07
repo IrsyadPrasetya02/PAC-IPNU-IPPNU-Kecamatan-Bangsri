@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { getAllKabar, getKabarBySlug } from "@/lib/data/public";
 import { optimizeCloudinaryUrl } from "@/lib/cloudinary";
+import { buildOgImageUrl, getSiteUrl, SITE_NAME } from "@/lib/seo";
 import {
   createExcerpt,
   estimateReadingMinutes,
@@ -31,21 +32,47 @@ export async function generateMetadata({
   const kabar = await getKabarBySlug(slug);
 
   if (!kabar) {
-    return { title: "Berita Tidak Ditemukan" };
+    return {
+      title: "Berita Tidak Ditemukan",
+      robots: { index: false, follow: false },
+    };
   }
 
   const description = createExcerpt(kabar.isi_berita, 155);
-  const ogImage = optimizeCloudinaryUrl(kabar.thumbnail_url, { width: 1200 });
+  const ogImage = buildOgImageUrl(kabar.thumbnail_url);
+  const canonicalPath = `/kabar/${kabar.slug}`;
 
   return {
     title: kabar.judul,
     description,
+    keywords: ["Kabar", "Berita Pelajar NU", "Bangsri", SITE_NAME],
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: kabar.judul,
       description,
+      url: canonicalPath,
+      siteName: SITE_NAME,
+      locale: "id_ID",
       type: "article",
+      section: "Kabar Organisasi",
       publishedTime: kabar.created_at,
-      images: ogImage ? [{ url: ogImage }] : undefined,
+      modifiedTime: kabar.updated_at || kabar.created_at,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: kabar.judul,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: kabar.judul,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -70,8 +97,36 @@ async function KabarArticleContent({
     .slice(0, 3);
   const readMins = estimateReadingMinutes(kabar.isi_berita);
 
+  const siteUrl = getSiteUrl();
+  const ogImage = buildOgImageUrl(kabar.thumbnail_url);
+  const resolvedImage = ogImage.startsWith("http")
+    ? ogImage
+    : `${siteUrl}${ogImage}`;
+  const newsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: kabar.judul,
+    description: createExcerpt(kabar.isi_berita, 155),
+    image: [resolvedImage],
+    datePublished: kabar.created_at,
+    dateModified: kabar.updated_at || kabar.created_at,
+    author: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
+    mainEntityOfPage: `${siteUrl}/kabar/${kabar.slug}`,
+  };
+
   return (
     <div className="space-y-14 md:space-y-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsJsonLd) }}
+      />
       <div className="max-w-3xl mx-auto space-y-6">
         <Link
           href="/kabar"

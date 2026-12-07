@@ -4,6 +4,7 @@ import {
   JetBrains_Mono,
   Playfair_Display,
 } from "next/font/google";
+import { DEFAULT_OG_IMAGE, getSiteUrl, SITE_NAME } from "@/lib/seo";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -31,21 +32,47 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-  ),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "PAC IPNU IPPNU Kecamatan Bangsri",
-    template: "%s | PAC IPNU IPPNU Kecamatan Bangsri",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     "Wadah kaderisasi, ruang literasi, arsip dokumentasi kegiatan, dan kolaborasi pelajar Nahdlatul Ulama di Kecamatan Bangsri, Jepara.",
+  keywords: [
+    "PAC IPNU IPPNU Kecamatan Bangsri",
+    "IPNU Bangsri",
+    "IPPNU Bangsri",
+    "Pelajar NU Jepara",
+    "Karya Kader IPNU IPPNU",
+    "Kabar Pelajar NU Bangsri",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "PAC IPNU IPPNU Kecamatan Bangsri",
+    title: SITE_NAME,
     description:
-      "Pusat informasi digital, ruang literasi kader, dan jadwal agenda PAC IPNU IPPNU Kecamatan Bangsri.",
+      "Pusat informasi digital, ruang literasi kader, arsip dokumentasi, dan jadwal agenda PAC IPNU IPPNU Kecamatan Bangsri.",
+    siteName: SITE_NAME,
+    url: "/",
     locale: "id_ID",
     type: "website",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: SITE_NAME,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description:
+      "Pusat informasi digital, ruang literasi kader, dan jadwal agenda PAC IPNU IPPNU Kecamatan Bangsri.",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

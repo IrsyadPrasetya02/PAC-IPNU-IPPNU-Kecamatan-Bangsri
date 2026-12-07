@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
 import { getAllKarya, getKaryaBySlug } from "@/lib/data/public";
 import { optimizeCloudinaryUrl } from "@/lib/cloudinary";
+import { buildOgImageUrl, getSiteUrl, SITE_NAME } from "@/lib/seo";
 import {
   createExcerpt,
   estimateReadingMinutes,
@@ -31,23 +32,49 @@ export async function generateMetadata({
   const karya = await getKaryaBySlug(slug);
 
   if (!karya) {
-    return { title: "Karya Tidak Ditemukan" };
+    return {
+      title: "Karya Tidak Ditemukan",
+      robots: { index: false, follow: false },
+    };
   }
 
   const description = createExcerpt(karya.isi_konten, 155);
-  const ogImage = optimizeCloudinaryUrl(karya.thumbnail_url, { width: 1200 });
+  const ogImage = buildOgImageUrl(karya.thumbnail_url);
+  const canonicalPath = `/karya/${karya.slug}`;
 
   return {
     title: karya.judul,
     description,
     authors: [{ name: karya.penulis }],
+    keywords: [karya.kategori, karya.penulis, "Karya Kader", SITE_NAME],
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: karya.judul,
       description,
+      url: canonicalPath,
+      siteName: SITE_NAME,
+      locale: "id_ID",
       type: "article",
+      section: karya.kategori,
       authors: [karya.penulis],
       publishedTime: karya.created_at,
-      images: ogImage ? [{ url: ogImage }] : undefined,
+      modifiedTime: karya.updated_at || karya.created_at,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: karya.judul,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: karya.judul,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -76,8 +103,37 @@ async function KaryaArticleContent({
     .join("")
     .toUpperCase();
 
+  const siteUrl = getSiteUrl();
+  const ogImage = buildOgImageUrl(karya.thumbnail_url);
+  const resolvedImage = ogImage.startsWith("http")
+    ? ogImage
+    : `${siteUrl}${ogImage}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: karya.judul,
+    description: createExcerpt(karya.isi_konten, 155),
+    image: [resolvedImage],
+    datePublished: karya.created_at,
+    dateModified: karya.updated_at || karya.created_at,
+    articleSection: karya.kategori,
+    author: {
+      "@type": "Person",
+      name: karya.penulis,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
+    mainEntityOfPage: `${siteUrl}/karya/${karya.slug}`,
+  };
+
   return (
     <div className="space-y-14 md:space-y-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <div className="max-w-3xl mx-auto space-y-6">
         <Link
           href="/karya"
