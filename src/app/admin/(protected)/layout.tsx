@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ExternalLink, LogOut, ShieldCheck } from "lucide-react";
 import { logoutAdminAction } from "@/app/admin/actions";
 import {
@@ -14,6 +15,7 @@ async function AdminProtectedShell({
 }: {
   children: React.ReactNode;
 }) {
+  await connection();
   const user = await requireAdminUser();
 
   return (

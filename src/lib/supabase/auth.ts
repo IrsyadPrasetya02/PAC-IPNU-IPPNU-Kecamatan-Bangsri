@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createAdminServerSupabase } from "./server";
 export { sanitizeAdminRedirectPath } from "./client";
 
@@ -12,6 +13,7 @@ export interface AdminUser {
  * Membaca sesi admin aktif secara aman di sisi server melalui validasi token ke Supabase Auth.
  */
 export async function getAdminUser(): Promise<AdminUser | null> {
+  await connection();
   const supabase = await createAdminServerSupabase();
   if (!supabase) {
     return null;
