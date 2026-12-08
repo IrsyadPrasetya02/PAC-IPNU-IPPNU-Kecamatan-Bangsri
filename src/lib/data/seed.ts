@@ -4,6 +4,7 @@ export const SEED_KEGIATAN: Kegiatan[] = [
   {
     id: "keg-1",
     judul: "Ngaji Literasi & Bedah Buku Pelajar",
+    slug: "ngaji-literasi-dan-bedah-buku-pelajar",
     tanggal: "2026-12-05",
     waktu: "15.30 - 17.30 WIB",
     lokasi: "Gedung MWC NU Bangsri, Jepara",
@@ -14,6 +15,7 @@ export const SEED_KEGIATAN: Kegiatan[] = [
   {
     id: "keg-2",
     judul: "MAKESTA Raya Zona Utara",
+    slug: "makesta-raya-zona-utara",
     tanggal: "2026-12-12",
     waktu: "08.00 WIB - Selesai",
     lokasi: "MI Matholiul Huda Bangsri, Jepara",
@@ -24,6 +26,7 @@ export const SEED_KEGIATAN: Kegiatan[] = [
   {
     id: "keg-3",
     judul: "Rapat Kerja & Evaluasi Program Triwulan",
+    slug: "rapat-kerja-dan-evaluasi-program-triwulan",
     tanggal: "2026-12-19",
     waktu: "19.30 - 21.30 WIB",
     lokasi: "Sekretariat PAC Bangsri",
@@ -34,6 +37,7 @@ export const SEED_KEGIATAN: Kegiatan[] = [
   {
     id: "keg-4",
     judul: "Bakti Sosial & Aksi Peduli Lingkungan",
+    slug: "bakti-sosial-dan-aksi-peduli-lingkungan",
     tanggal: "2026-12-27",
     waktu: "06.30 - 10.00 WIB",
     lokasi: "Alun-Alun Kecamatan Bangsri",
@@ -46,6 +50,7 @@ export const SEED_KEGIATAN: Kegiatan[] = [
 export const SEED_DOKUMENTASI: Dokumentasi[] = [
   {
     id: "dok-1",
+    kegiatan_id: "keg-3",
     nama_kegiatan: "Pelantikan & Raker PAC",
     tanggal_kegiatan: "2026-11-14",
     deskripsi: "Gedung MWC NU Bangsri.",
@@ -59,6 +64,7 @@ export const SEED_DOKUMENTASI: Dokumentasi[] = [
   },
   {
     id: "dok-2",
+    kegiatan_id: "keg-2",
     nama_kegiatan: "Makesta Raya Zona Utara",
     tanggal_kegiatan: "2026-12-12",
     deskripsi: "Kaderisasi pelajar se-Bangsri.",
@@ -72,6 +78,7 @@ export const SEED_DOKUMENTASI: Dokumentasi[] = [
   },
   {
     id: "dok-3",
+    kegiatan_id: "keg-1",
     nama_kegiatan: "Latihan Kader Muda",
     tanggal_kegiatan: "2026-10-28",
     deskripsi: "Penguatan kepemimpinan kader.",
@@ -85,6 +92,7 @@ export const SEED_DOKUMENTASI: Dokumentasi[] = [
   },
   {
     id: "dok-4",
+    kegiatan_id: "keg-4",
     nama_kegiatan: "Upgrading Pleno & Diklatama",
     tanggal_kegiatan: "2026-10-22",
     deskripsi: "Gedung MWC NU Bangsri.",

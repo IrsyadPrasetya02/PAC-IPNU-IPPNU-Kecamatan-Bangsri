@@ -5,11 +5,12 @@
 -- ============================================================================
 
 -- 1. Kalender Kegiatan (4 Agenda Contoh)
-INSERT INTO public.kegiatan (judul, tanggal, waktu, lokasi, deskripsi)
+INSERT INTO public.kegiatan (judul, slug, tanggal, waktu, lokasi, deskripsi)
 SELECT * FROM (
   VALUES
     (
       'Ngaji Literasi & Bedah Buku Pelajar',
+      'ngaji-literasi-dan-bedah-buku-pelajar',
       '2026-12-05'::date,
       '15.30 - 17.30 WIB',
       'Gedung MWC NU Bangsri, Jepara',
@@ -17,6 +18,7 @@ SELECT * FROM (
     ),
     (
       'MAKESTA Raya Zona Utara',
+      'makesta-raya-zona-utara',
       '2026-12-12'::date,
       '08.00 WIB - Selesai',
       'MI Matholiul Huda Bangsri, Jepara',
@@ -24,6 +26,7 @@ SELECT * FROM (
     ),
     (
       'Rapat Kerja & Evaluasi Program Triwulan',
+      'rapat-kerja-dan-evaluasi-program-triwulan',
       '2026-12-19'::date,
       '19.30 - 21.30 WIB',
       'Sekretariat PAC Bangsri',
@@ -31,12 +34,13 @@ SELECT * FROM (
     ),
     (
       'Bakti Sosial & Aksi Peduli Lingkungan',
+      'bakti-sosial-dan-aksi-peduli-lingkungan',
       '2026-12-27'::date,
       '06.30 - 10.00 WIB',
       'Alun-Alun Kecamatan Bangsri',
       'Gerakan bersih lingkungan dan santunan sosial hasil kolaborasi kader IPNU IPPNU bersama masyarakat Kecamatan Bangsri.'
     )
-) AS v(judul, tanggal, waktu, lokasi, deskripsi)
+) AS v(judul, slug, tanggal, waktu, lokasi, deskripsi)
 WHERE NOT EXISTS (
   SELECT 1 FROM public.kegiatan k WHERE k.judul = v.judul AND k.tanggal = v.tanggal
 );

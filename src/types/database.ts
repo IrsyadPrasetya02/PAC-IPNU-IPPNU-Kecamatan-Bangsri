@@ -23,6 +23,7 @@ export interface SiteSettings {
 export interface Kegiatan {
   id: string;
   judul: string;
+  slug?: string | null;
   tanggal: string; // YYYY-MM-DD
   waktu: string;
   lokasi: string;
@@ -32,12 +33,15 @@ export interface Kegiatan {
 
 export interface Dokumentasi {
   id: string;
+  kegiatan_id?: string | null;
   nama_kegiatan: string;
   tanggal_kegiatan: string | null;
   deskripsi?: string | null;
   cover_url: string;
   foto_urls: string[];
   created_at: string;
+  /** Slug/target kegiatan terkait (diisi otomatis pada layer pembacaan publik) */
+  kegiatan_target?: string | null;
 }
 
 export interface Karya {

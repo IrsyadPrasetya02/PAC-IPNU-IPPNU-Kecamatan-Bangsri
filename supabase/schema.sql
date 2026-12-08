@@ -43,6 +43,7 @@ CREATE TRIGGER set_site_settings_updated_at
 CREATE TABLE IF NOT EXISTS public.kegiatan (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   judul TEXT NOT NULL,
+  slug TEXT UNIQUE,
   tanggal DATE NOT NULL,
   waktu TEXT NOT NULL DEFAULT '08.00 WIB - Selesai',
   lokasi TEXT NOT NULL DEFAULT '',
@@ -51,12 +52,14 @@ CREATE TABLE IF NOT EXISTS public.kegiatan (
 );
 
 CREATE INDEX IF NOT EXISTS idx_kegiatan_tanggal ON public.kegiatan (tanggal ASC);
+CREATE INDEX IF NOT EXISTS idx_kegiatan_slug ON public.kegiatan (slug);
 
 -- ============================================================================
--- 3. TABEL: dokumentasi (Album Kegiatan)
+-- 3. TABEL: dokumentasi (Album Kegiatan — Terelasi dengan kegiatan)
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS public.dokumentasi (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  kegiatan_id UUID REFERENCES public.kegiatan(id) ON DELETE SET NULL,
   nama_kegiatan TEXT NOT NULL,
   tanggal_kegiatan DATE,
   deskripsi TEXT DEFAULT '',
@@ -66,6 +69,7 @@ CREATE TABLE IF NOT EXISTS public.dokumentasi (
 );
 
 CREATE INDEX IF NOT EXISTS idx_dokumentasi_tanggal ON public.dokumentasi (tanggal_kegiatan DESC);
+CREATE INDEX IF NOT EXISTS idx_dokumentasi_kegiatan_id ON public.dokumentasi (kegiatan_id);
 
 -- ============================================================================
 -- 4. TABEL: karya (Ruang Literasi Kader)
