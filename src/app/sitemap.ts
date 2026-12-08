@@ -1,13 +1,22 @@
 import type { MetadataRoute } from "next";
-import { getAllKabar, getAllKarya } from "@/lib/data/public";
+import { getAllKabar, getAllKarya, getKegiatanList } from "@/lib/data/public";
+import { getKegiatanSlugOrId } from "@/lib/kegiatan-routing";
 import { getSiteUrl } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
-  const [karyaList, kabarList] = await Promise.all([
+  const [karyaList, kabarList, kegiatanList] = await Promise.all([
     getAllKarya(),
     getAllKabar(),
+    getKegiatanList(),
   ]);
+
+  const kegiatanRoutes: MetadataRoute.Sitemap = kegiatanList.map((item) => ({
+    url: `${siteUrl}/kegiatan/${getKegiatanSlugOrId(item)}`,
+    lastModified: item.created_at,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -46,6 +55,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...karyaRoutes, ...kabarRoutes];
+  return [...staticRoutes, ...kegiatanRoutes, ...karyaRoutes, ...kabarRoutes];
 }
 

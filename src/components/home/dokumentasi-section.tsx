@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { SectionHeader } from "@/components/layout/section-header";
 import { optimizeCloudinaryUrl } from "@/lib/cloudinary";
 import { formatTanggalIndo } from "@/lib/format";
+import { getDokumentasiHref } from "@/lib/kegiatan-routing";
 import type { Dokumentasi } from "@/types/database";
 import { cn } from "@/lib/utils";
 
@@ -18,49 +20,11 @@ interface DokumentasiSectionProps {
  * Sesuai PRD Bagian 4.1.5 & Rancangan FigCraft
  */
 export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
-  const [activeAlbum, setActiveAlbum] = useState<Dokumentasi | null>(null);
-  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const router = useRouter();
 
-  const activePhotos = activeAlbum
-    ? activeAlbum.foto_urls.length > 0
-      ? activeAlbum.foto_urls
-      : [activeAlbum.cover_url]
-    : [];
-
-  function openLightbox(album: Dokumentasi) {
-    setActiveAlbum(album);
-    setActivePhotoIndex(0);
+  function openKegiatanDetail(album: Dokumentasi) {
+    router.push(getDokumentasiHref(album));
   }
-
-  function closeLightbox() {
-    setActiveAlbum(null);
-    setActivePhotoIndex(0);
-  }
-
-  useEffect(() => {
-    if (!activeAlbum) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        closeLightbox();
-      } else if (e.key === "ArrowRight") {
-        setActivePhotoIndex((i) => (i + 1) % Math.max(1, activePhotos.length));
-      } else if (e.key === "ArrowLeft") {
-        setActivePhotoIndex(
-          (i) => (i - 1 + Math.max(1, activePhotos.length)) % Math.max(1, activePhotos.length)
-        );
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [activeAlbum, activePhotos.length]);
 
   // ====== Carousel center-mode: kartu bergantian menjadi fokus tiap 3 detik ======
   // Duplikasi 2x agar perpindahan antar ujung daftar tetap mulus tanpa "teleport".
@@ -99,14 +63,14 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
   }, []);
 
   useEffect(() => {
-    if (total <= 1 || paused || isDragging || activeAlbum || reduceMotion) return;
+    if (total <= 1 || paused || isDragging || reduceMotion) return;
 
     const id = window.setInterval(() => {
       setActiveIndex((i) => (i + 1) % total);
     }, 2500);
 
     return () => window.clearInterval(id);
-  }, [total, paused, isDragging, activeAlbum, reduceMotion]);
+  }, [total, paused, isDragging, reduceMotion]);
 
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if (total <= 1) return;
@@ -231,18 +195,18 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
                     swipeRef.current.didSwipe = false;
                     return;
                   }
-                  openLightbox(album);
+                  openKegiatanDetail(album);
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    openLightbox(album);
+                    openKegiatanDetail(album);
                   }
                 }}
                 tabIndex={isVisible ? 0 : -1}
                 aria-hidden={!isVisible}
                 role="button"
-                aria-label={`Buka galeri dokumentasi ${album.nama_kegiatan}`}
+                aria-label={`Lihat detail kegiatan ${album.nama_kegiatan}`}
                 className={cn(
                   "group absolute left-1/2 top-1/2 w-[var(--card-w)] h-[var(--card-h)] overflow-hidden rounded-xl bg-[#051612] cursor-grab active:cursor-grabbing select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800",
                   isActive
@@ -349,112 +313,6 @@ export function DokumentasiSection({ albums }: DokumentasiSectionProps) {
           </>
         ) : null}
       </div>
-
-      {/* ==================== MODAL LIGHTBOX GALERI KEGIATAN ==================== */}
-      {activeAlbum ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Galeri ${activeAlbum.nama_kegiatan}`}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeLightbox();
-          }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-forest-950/88 backdrop-blur-md p-3 sm:p-6"
-        >
-          <div className="bg-surface rounded-[1.5rem] max-w-4xl w-full overflow-hidden border border-line shadow-2xl flex flex-col max-h-[90vh]">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-line">
-              <div>
-                <span className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-emerald-600">
-                  {formatTanggalIndo(activeAlbum.tanggal_kegiatan, "long") ||
-                    "Arsip Visual"}{" "}
-                  • {activePhotos.length} Foto
-                </span>
-                <h3 className="font-extrabold text-lg sm:text-xl text-forest-950">
-                  {activeAlbum.nama_kegiatan}
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={closeLightbox}
-                aria-label="Tutup Galeri"
-                className="w-9 h-9 rounded-full bg-canvas hover:bg-emerald-800 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Featured Photo Stage */}
-            <div className="relative bg-forest-950 w-full aspect-[16/10] max-h-[58vh] flex items-center justify-center overflow-hidden">
-              <Image
-                src={optimizeCloudinaryUrl(activePhotos[activePhotoIndex], {
-                  width: 1400,
-                })}
-                alt={`${activeAlbum.nama_kegiatan} - Foto ${activePhotoIndex + 1}`}
-                fill
-                sizes="(max-width: 896px) 100vw, 896px"
-                className="object-contain"
-              />
-
-              {activePhotos.length > 1 ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActivePhotoIndex(
-                        (i) => (i - 1 + activePhotos.length) % activePhotos.length
-                      )
-                    }
-                    aria-label="Foto Sebelumnya"
-                    className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-forest-950/75 hover:bg-emerald-800 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActivePhotoIndex((i) => (i + 1) % activePhotos.length)
-                    }
-                    aria-label="Foto Berikutnya"
-                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-forest-950/75 hover:bg-emerald-800 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </>
-              ) : null}
-            </div>
-
-            {/* Thumbnail Strip */}
-            {activePhotos.length > 1 ? (
-              <div className="px-5 sm:px-6 py-3.5 bg-canvas border-t border-line flex items-center gap-2.5 overflow-x-auto">
-                {activePhotos.map((photoUrl, idx) => (
-                  <button
-                    key={`${photoUrl}-${idx}`}
-                    type="button"
-                    onClick={() => setActivePhotoIndex(idx)}
-                    aria-label={`Pilih foto ${idx + 1}`}
-                    className={cn(
-                      "relative w-20 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer",
-                      idx === activePhotoIndex
-                        ? "border-gold-500 scale-105 shadow-sm"
-                        : "border-transparent opacity-65 hover:opacity-100"
-                    )}
-                  >
-                    <Image
-                      src={optimizeCloudinaryUrl(photoUrl, { width: 240 })}
-                      alt={`Thumbnail ${idx + 1}`}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
     </section>
   );
 }

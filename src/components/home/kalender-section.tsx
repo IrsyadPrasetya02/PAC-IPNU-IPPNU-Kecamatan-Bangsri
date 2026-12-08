@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -9,7 +11,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { SectionHeader } from "@/components/layout/section-header";
-import { scrollToFooterContact } from "@/components/layout/navbar";
+import { getKegiatanHref } from "@/lib/kegiatan-routing";
 import { formatTanggalIndo, getNamaBulanTahun } from "@/lib/format";
 import type { Kegiatan } from "@/types/database";
 import { cn } from "@/lib/utils";
@@ -288,17 +290,17 @@ export function KalenderSection({ kegiatanList }: KalenderSectionProps) {
                     </p>
                   </div>
 
-                  <div className="pt-4 mt-6 border-t border-line flex items-center justify-between text-xs">
+                  <div className="pt-4 mt-6 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs">
                     <span className="font-semibold text-ink-subtle">
                       Terbuka untuk Pelajar Bangsri
                     </span>
-                    <button
-                      type="button"
-                      onClick={scrollToFooterContact}
-                      className="font-bold text-emerald-800 hover:text-forest-950 transition-colors cursor-pointer"
+                    <Link
+                      href={getKegiatanHref(activeEvent)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 hover:bg-forest-950 text-white px-4 py-2 font-bold transition-colors"
                     >
-                      Hubungi Panitia →
-                    </button>
+                      <span>Lihat Detail Kegiatan</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-gold-400" />
+                    </Link>
                   </div>
                 </>
               ) : (
