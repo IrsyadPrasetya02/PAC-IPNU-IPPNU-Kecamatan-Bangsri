@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DokumentasiManager } from "@/components/admin/dokumentasi-manager";
-import { getAdminDokumentasiList } from "@/lib/data/admin";
+import { getAdminDokumentasiList, getAdminKegiatanList } from "@/lib/data/admin";
 
 export const metadata: Metadata = {
   title: "Manajemen Dokumentasi Kegiatan",
@@ -11,8 +11,9 @@ export default async function AdminDokumentasiPage({
 }: {
   searchParams: Promise<{ create?: string }>;
 }) {
-  const [albums, params] = await Promise.all([
+  const [albums, { items: kegiatanItems }, params] = await Promise.all([
     getAdminDokumentasiList(),
+    getAdminKegiatanList(),
     searchParams,
   ]);
 
@@ -33,6 +34,11 @@ export default async function AdminDokumentasiPage({
 
       <DokumentasiManager
         albums={albums}
+        kegiatanOptions={kegiatanItems.map((k) => ({
+          id: k.id,
+          judul: k.judul,
+          tanggal: k.tanggal,
+        }))}
         initialOpenCreate={params.create === "1"}
       />
     </div>

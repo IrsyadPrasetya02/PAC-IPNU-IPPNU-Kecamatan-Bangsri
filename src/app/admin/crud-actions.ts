@@ -27,7 +27,7 @@ function readStr(formData: FormData, key: string): string {
 }
 
 async function ensureUniqueSlug(
-  table: "karya" | "kabar",
+  table: "karya" | "kabar" | "kegiatan",
   desiredSlug: string,
   excludeId?: string
 ): Promise<string> {
@@ -163,7 +163,13 @@ export async function saveKegiatanAction(
   }
   if (!lokasi) return { error: "Lokasi kegiatan wajib diisi." };
 
-  const payload = { judul, tanggal, waktu, lokasi, deskripsi };
+  const slug = await ensureUniqueSlug(
+    "kegiatan",
+    readStr(formData, "slug") || judul,
+    id || undefined
+  );
+
+  const payload = { judul, slug, tanggal, waktu, lokasi, deskripsi };
 
   const { error } = id
     ? await supabase.from("kegiatan").update(payload).eq("id", id)
@@ -174,9 +180,11 @@ export async function saveKegiatanAction(
   }
 
   updateTag("kegiatan");
+  updateTag("dokumentasi");
   revalidatePath("/admin/kegiatan");
   revalidatePath("/admin");
   revalidatePath("/");
+  revalidatePath(`/kegiatan/${slug}`);
 
   return {
     success: true,
@@ -198,7 +206,9 @@ export async function deleteKegiatanAction(id: string): Promise<CrudActionState>
   }
 
   updateTag("kegiatan");
+  updateTag("dokumentasi");
   revalidatePath("/admin/kegiatan");
+  revalidatePath("/admin/dokumentasi");
   revalidatePath("/admin");
   revalidatePath("/");
 
@@ -219,6 +229,7 @@ export async function saveDokumentasiAction(
   }
 
   const id = readStr(formData, "id");
+  const kegiatanId = readStr(formData, "kegiatan_id") || null;
   const namaKegiatan = readStr(formData, "nama_kegiatan");
   const tanggalKegiatan = readStr(formData, "tanggal_kegiatan") || null;
   const deskripsi = readStr(formData, "deskripsi");
@@ -249,6 +260,7 @@ export async function saveDokumentasiAction(
     rawCover && fotoUrls.includes(rawCover) ? rawCover : fotoUrls[0];
 
   const payload = {
+    kegiatan_id: kegiatanId,
     nama_kegiatan: namaKegiatan,
     tanggal_kegiatan: tanggalKegiatan,
     deskripsi,
@@ -265,6 +277,7 @@ export async function saveDokumentasiAction(
   }
 
   updateTag("dokumentasi");
+  updateTag("kegiatan");
   revalidatePath("/admin/dokumentasi");
   revalidatePath("/admin");
   revalidatePath("/");
@@ -291,6 +304,7 @@ export async function deleteDokumentasiAction(
   }
 
   updateTag("dokumentasi");
+  updateTag("kegiatan");
   revalidatePath("/admin/dokumentasi");
   revalidatePath("/admin");
   revalidatePath("/");

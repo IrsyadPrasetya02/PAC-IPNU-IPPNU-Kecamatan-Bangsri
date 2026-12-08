@@ -20,10 +20,11 @@ import { MultiImageUploadField } from "@/components/admin/image-upload-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatTanggalIndo } from "@/lib/format";
-import type { Dokumentasi } from "@/types/database";
+import type { Dokumentasi, Kegiatan } from "@/types/database";
 
 interface DokumentasiManagerProps {
   albums: Dokumentasi[];
+  kegiatanOptions: Pick<Kegiatan, "id" | "judul" | "tanggal">[];
   initialOpenCreate?: boolean;
 }
 
@@ -31,6 +32,7 @@ const INITIAL_STATE: CrudActionState = {};
 
 export function DokumentasiManager({
   albums,
+  kegiatanOptions,
   initialOpenCreate = false,
 }: DokumentasiManagerProps) {
   const [isFormOpen, setIsFormOpen] = useState(initialOpenCreate);
@@ -148,6 +150,31 @@ export function DokumentasiManager({
               <span>{state.error}</span>
             </div>
           ) : null}
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="dok-kegiatan"
+              className="block text-xs font-bold text-forest-950"
+            >
+              Terkait dengan Kegiatan (Relasi Halaman Detail Kegiatan)
+            </label>
+            <select
+              id="dok-kegiatan"
+              name="kegiatan_id"
+              defaultValue={editingAlbum?.kegiatan_id ?? ""}
+              className="w-full rounded-xl border border-line bg-canvas/50 px-3.5 py-2.5 text-sm font-semibold text-forest-950 focus:bg-surface focus:border-emerald-800 focus:outline-none"
+            >
+              <option value="">— Tidak terhubung (otomatis dicocokkan lewat nama/tanggal) —</option>
+              {kegiatanOptions.map((k) => (
+                <option key={k.id} value={k.id}>
+                  {k.judul} ({formatTanggalIndo(k.tanggal, "short")})
+                </option>
+              ))}
+            </select>
+            <p className="text-[0.6875rem] text-ink-subtle">
+              Album yang terhubung akan tampil di halaman Detail Kegiatan terkait, dan kartunya di Beranda mengarah ke halaman tersebut.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-1.5 md:col-span-2">
