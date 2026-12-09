@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
+import { optimizeCloudinaryUrl } from "@/lib/cloudinary";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Clock, Images, MapPin } from "lucide-react";
@@ -91,9 +93,13 @@ async function KegiatanDetailContent({
   }
 
   const { kegiatan, albums, allPhotos } = detail;
-  const others = kegiatanList
+  const otherEvents = kegiatanList
     .filter((k) => k.id !== kegiatan.id)
     .slice(0, 3);
+  const others = await Promise.all(otherEvents.map(async (item) => {
+    const related = await getKegiatanDetailByParam(getKegiatanSlugOrId(item));
+    return { item, coverUrl: related?.coverUrl };
+  }));
 
   const siteUrl = getSiteUrl();
   const eventJsonLd = {
@@ -118,7 +124,7 @@ async function KegiatanDetailContent({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
       />
 
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-6xl mx-auto space-y-6">
         <Link
           href="/#kalender-section"
           className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800 hover:text-forest-950 transition-colors"
@@ -127,40 +133,9 @@ async function KegiatanDetailContent({
           <span>Kembali ke Kalender Kegiatan</span>
         </Link>
 
-        <article className="bg-surface rounded-[1.5rem] sm:rounded-[1.75rem] p-6 sm:p-10 border border-line shadow-[var(--shadow-card)] space-y-7">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-subtle">
-            <Badge variant="emerald">Detail Kegiatan</Badge>
-            <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="w-3.5 h-3.5 text-emerald-600" />
-              {formatTanggalIndo(kegiatan.tanggal, "long")}
-            </span>
-            <span>•</span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
-              {kegiatan.waktu}
-            </span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl md:text-[2.375rem] font-extrabold text-forest-950 leading-[1.18] tracking-[-0.02em]">
-            {kegiatan.judul}
-          </h1>
-
-          <div className="pb-6 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800">
-              <MapPin className="w-4 h-4 shrink-0" />
-              <span>{kegiatan.lokasi}</span>
-            </p>
-            <ShareButtons title={kegiatan.judul} />
-          </div>
-
-          {kegiatan.deskripsi ? (
-            <p className="text-sm sm:text-base text-ink-muted leading-[1.75]">
-              {kegiatan.deskripsi}
-            </p>
-          ) : null}
-
+        <article className="bg-surface rounded-[1.5rem] sm:rounded-[1.75rem] p-6 sm:p-10 border border-line shadow-[var(--shadow-card)] grid items-start gap-8 lg:grid-cols-2">
           {/* Dokumentasi terelasi */}
-          <section className="space-y-4 pt-2">
+          <section className="min-w-0 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-lg sm:text-xl font-extrabold text-forest-950 inline-flex items-center gap-2">
                 <Images className="w-5 h-5 text-emerald-800" />
@@ -173,6 +148,39 @@ async function KegiatanDetailContent({
             </div>
             <KegiatanGallery photos={allPhotos} title={kegiatan.judul} />
           </section>
+          <div className="min-w-0 space-y-5">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-subtle">
+              <Badge variant="emerald">Detail Kegiatan</Badge>
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays className="w-3.5 h-3.5 text-emerald-600" />
+                {formatTanggalIndo(kegiatan.tanggal, "long")}
+              </span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                {kegiatan.waktu}
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl md:text-[2.375rem] font-extrabold text-forest-950 leading-[1.18] tracking-[-0.02em]">
+              {kegiatan.judul}
+            </h1>
+
+            <div className="pb-6 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800">
+                <MapPin className="w-4 h-4 shrink-0" />
+                <span>{kegiatan.lokasi}</span>
+              </p>
+              <ShareButtons title={kegiatan.judul} />
+            </div>
+
+            {kegiatan.deskripsi ? (
+              <p className="text-sm sm:text-base text-ink-muted leading-[1.75]">
+                {kegiatan.deskripsi}
+              </p>
+            ) : null}
+
+          </div>
         </article>
       </div>
 
@@ -190,12 +198,21 @@ async function KegiatanDetailContent({
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-            {others.map((item) => (
+            {others.map(({ item, coverUrl }) => (
               <Link
                 key={item.id}
                 href={getKegiatanHref(item)}
                 className="group bg-surface rounded-[1.25rem] p-6 border border-line shadow-[var(--shadow-card)] hover:-translate-y-1 transition-all duration-200 flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
               >
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-canvas">
+                  <Image
+                    src={optimizeCloudinaryUrl(coverUrl, { width: 800 })}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1200px) 350px, (min-width: 768px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
                 <Badge variant="goldSoft" className="self-start">
                   {formatTanggalIndo(item.tanggal, "long")}
                 </Badge>

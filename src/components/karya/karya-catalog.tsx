@@ -256,7 +256,7 @@ export function KaryaCatalog({ items }: KaryaCatalogProps) {
       ) : displayedGrid.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           {displayedGrid.map((item) => (
-            <KaryaCard key={item.id} item={item} />
+            <KaryaCard key={item.id} item={item} showThumbnail />
           ))}
         </div>
       ) : null}
