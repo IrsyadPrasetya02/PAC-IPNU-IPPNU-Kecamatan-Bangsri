@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { KegiatanManager } from "@/components/admin/kegiatan-manager";
 import { getAdminKegiatanList } from "@/lib/data/admin";
@@ -11,10 +12,8 @@ export default async function AdminKegiatanPage({
 }: {
   searchParams: Promise<{ create?: string }>;
 }) {
-  const [{ items, todayIso }, params] = await Promise.all([
-    getAdminKegiatanList(),
-    searchParams,
-  ]);
+  if ((await searchParams).create === "1") redirect("/admin/kegiatan/baru");
+  const { items, todayIso } = await getAdminKegiatanList();
 
   return (
     <div className="space-y-6">
@@ -34,7 +33,6 @@ export default async function AdminKegiatanPage({
       <KegiatanManager
         items={items}
         todayIso={todayIso}
-        initialOpenCreate={params.create === "1"}
       />
     </div>
   );

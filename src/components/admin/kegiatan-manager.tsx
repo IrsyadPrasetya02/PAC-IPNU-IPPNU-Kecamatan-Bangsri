@@ -1,12 +1,11 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import {
-  AlertCircle,
   CalendarDays,
   CheckCircle2,
   Clock,
-  Loader2,
   MapPin,
   Pencil,
   Plus,
@@ -16,8 +15,6 @@ import {
 } from "lucide-react";
 import {
   deleteKegiatanAction,
-  saveKegiatanAction,
-  type CrudActionState,
 } from "@/app/admin/crud-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,54 +24,20 @@ import type { Kegiatan } from "@/types/database";
 interface KegiatanManagerProps {
   items: Kegiatan[];
   todayIso: string;
-  initialOpenCreate?: boolean;
 }
 
-const INITIAL_STATE: CrudActionState = {};
 
 export function KegiatanManager({
   items,
   todayIso,
-  initialOpenCreate = false,
 }: KegiatanManagerProps) {
-  const [isFormOpen, setIsFormOpen] = useState(initialOpenCreate);
-  const [editingItem, setEditingItem] = useState<Kegiatan | null>(null);
   const [query, setQuery] = useState("");
   const [filterTime, setFilterTime] = useState<"all" | "upcoming" | "past">(
     "all"
   );
+  const router = useRouter();
   const [feedback, setFeedback] = useState<string | null>(null);
   const [isDeleting, startDeleteTransition] = useTransition();
-
-  const [state, formAction, isSaving] = useActionState(
-    async (prevState: CrudActionState, formData: FormData) => {
-      const res = await saveKegiatanAction(prevState, formData);
-      if (res.success) {
-        setIsFormOpen(false);
-        setEditingItem(null);
-        setFeedback(res.message ?? "Berhasil disimpan.");
-      }
-      return res;
-    },
-    INITIAL_STATE
-  );
-
-  function openCreate() {
-    setEditingItem(null);
-    setIsFormOpen(true);
-    setFeedback(null);
-  }
-
-  function openEdit(item: Kegiatan) {
-    setEditingItem(item);
-    setIsFormOpen(true);
-    setFeedback(null);
-  }
-
-  function closeForm() {
-    setIsFormOpen(false);
-    setEditingItem(null);
-  }
 
   function handleDelete(item: Kegiatan) {
     const confirmed = window.confirm(
@@ -145,7 +108,7 @@ export function KegiatanManager({
             type="button"
             variant="emerald"
             size="sm"
-            onClick={openCreate}
+            onClick={() => router.push("/admin/kegiatan/baru")}
             className="py-2.5"
           >
             <Plus className="w-4 h-4 text-gold-400" />
@@ -169,157 +132,6 @@ export function KegiatanManager({
             <X className="w-4 h-4" />
           </button>
         </div>
-      ) : null}
-
-      {/* Panel Form Tambah / Edit Kegiatan */}
-      {isFormOpen ? (
-        <form
-          key={editingItem?.id ?? "create-kegiatan"}
-          action={formAction}
-          className="rounded-[1.5rem] bg-surface border border-emerald-800/30 p-5 sm:p-7 shadow-[var(--shadow-float)] space-y-5"
-        >
-          <input type="hidden" name="id" value={editingItem?.id ?? ""} />
-
-          <div className="flex items-center justify-between gap-3 border-b border-line pb-3.5">
-            <h2 className="text-base sm:text-lg font-extrabold text-forest-950">
-              {editingItem ? "Edit Jadwal Kegiatan" : "Tambah Jadwal Kegiatan Baru"}
-            </h2>
-            <button
-              type="button"
-              onClick={closeForm}
-              aria-label="Tutup form"
-              className="w-8 h-8 rounded-full bg-canvas hover:bg-muted flex items-center justify-center text-ink-muted cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          {state?.error ? (
-            <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-800">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
-              <span>{state.error}</span>
-            </div>
-          ) : null}
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5 md:col-span-2">
-              <label
-                htmlFor="kegiatan-judul"
-                className="block text-xs font-bold text-forest-950"
-              >
-                Judul Kegiatan
-              </label>
-              <input
-                id="kegiatan-judul"
-                name="judul"
-                type="text"
-                required
-                defaultValue={editingItem?.judul ?? ""}
-                placeholder="Contoh: MAKESTA Raya Zona Utara"
-                className="w-full rounded-xl border border-line bg-canvas/50 px-3.5 py-2.5 text-sm text-forest-950 focus:bg-surface focus:border-emerald-800 focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="kegiatan-tanggal"
-                className="block text-xs font-bold text-forest-950"
-              >
-                Tanggal Pelaksanaan
-              </label>
-              <input
-                id="kegiatan-tanggal"
-                name="tanggal"
-                type="date"
-                required
-                defaultValue={editingItem?.tanggal?.slice(0, 10) ?? todayIso}
-                className="w-full rounded-xl border border-line bg-canvas/50 px-3.5 py-2.5 text-sm text-forest-950 focus:bg-surface focus:border-emerald-800 focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="kegiatan-waktu"
-                className="block text-xs font-bold text-forest-950"
-              >
-                Jam / Waktu
-              </label>
-              <input
-                id="kegiatan-waktu"
-                name="waktu"
-                type="text"
-                required
-                defaultValue={editingItem?.waktu ?? "08.00 WIB - Selesai"}
-                placeholder="08.00 WIB - Selesai"
-                className="w-full rounded-xl border border-line bg-canvas/50 px-3.5 py-2.5 text-sm text-forest-950 focus:bg-surface focus:border-emerald-800 focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5 md:col-span-2">
-              <label
-                htmlFor="kegiatan-lokasi"
-                className="block text-xs font-bold text-forest-950"
-              >
-                Lokasi Kegiatan
-              </label>
-              <input
-                id="kegiatan-lokasi"
-                name="lokasi"
-                type="text"
-                required
-                defaultValue={editingItem?.lokasi ?? ""}
-                placeholder="Contoh: Gedung MWC NU Kecamatan Bangsri"
-                className="w-full rounded-xl border border-line bg-canvas/50 px-3.5 py-2.5 text-sm text-forest-950 focus:bg-surface focus:border-emerald-800 focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5 md:col-span-2">
-              <label
-                htmlFor="kegiatan-deskripsi"
-                className="block text-xs font-bold text-forest-950"
-              >
-                Deskripsi Singkat Kegiatan
-              </label>
-              <textarea
-                id="kegiatan-deskripsi"
-                name="deskripsi"
-                rows={3}
-                defaultValue={editingItem?.deskripsi ?? ""}
-                placeholder="Jelaskan rangkaian singkat, peserta, atau informasi penting kegiatan..."
-                className="w-full rounded-xl border border-line bg-canvas/50 px-3.5 py-2.5 text-sm text-forest-950 leading-relaxed focus:bg-surface focus:border-emerald-800 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-end gap-2.5 pt-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={closeForm}
-            >
-              Batal
-            </Button>
-            <Button
-              type="submit"
-              variant="emerald"
-              size="sm"
-              disabled={isSaving}
-              className="px-5 py-2.5"
-            >
-              {isSaving ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin text-gold-400" />
-                  <span>Menyimpan...</span>
-                </>
-              ) : (
-                <span>
-                  {editingItem ? "Perbarui Kegiatan" : "Simpan Kegiatan"}
-                </span>
-              )}
-            </Button>
-          </div>
-        </form>
       ) : null}
 
       {/* Daftar Kegiatan */}
@@ -375,7 +187,7 @@ export function KegiatanManager({
                 <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                   <button
                     type="button"
-                    onClick={() => openEdit(item)}
+                    onClick={() => router.push(`/admin/kegiatan/${item.id}/edit`)}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-canvas hover:bg-secondary px-3 py-2 text-xs font-bold text-forest-950 transition-colors cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5 text-emerald-800" />

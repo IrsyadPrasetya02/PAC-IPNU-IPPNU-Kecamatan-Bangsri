@@ -116,7 +116,7 @@ export default async function AdminDashboardPage() {
               <span>Tulis Karya Baru</span>
             </Link>
             <Link
-              href="/admin/kegiatan?create=1"
+              href="/admin/kegiatan/baru"
               className={cn(
                 buttonVariants({ variant: "glass", size: "sm" }),
                 "px-4 py-2.5 text-xs"
@@ -190,7 +190,7 @@ export default async function AdminDashboardPage() {
         </Link>
 
         <Link
-          href="/admin/dokumentasi?create=1"
+          href="/admin/dokumentasi/baru"
           className="group rounded-2xl bg-surface border border-line p-5 shadow-[var(--shadow-card)] hover:border-emerald-800/35 transition-all flex items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3.5">
@@ -232,7 +232,7 @@ export default async function AdminDashboardPage() {
                 Belum ada jadwal kegiatan mendatang di database.
               </p>
               <Link
-                href="/admin/kegiatan?create=1"
+                href="/admin/kegiatan/baru"
                 className="inline-block text-xs font-bold text-emerald-800 hover:underline"
               >
                 + Tambah Jadwal Kegiatan
