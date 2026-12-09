@@ -1,12 +1,13 @@
 "use client";
 
+import { useAdminNotification } from "@/components/admin/admin-notifications";
+
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   ArrowLeft,
-  CheckCircle2,
   Loader2,
   RefreshCw,
   Save,
@@ -32,6 +33,7 @@ export function KabarEditorForm({
   initialData,
   defaultDateIso = "",
 }: KabarEditorFormProps) {
+  const notify = useAdminNotification();
   const router = useRouter();
   const isEdit = Boolean(initialData?.id);
 
@@ -43,7 +45,11 @@ export function KabarEditorForm({
   );
 
   const [state, formAction, isPending] = useActionState(
-    saveKabarAction,
+    async (previous: CrudActionState, data: FormData) => {
+      const result = await saveKabarAction(previous, data);
+      if (result.success && result.message) notify(result.message);
+      return result;
+    },
     INITIAL_STATE
   );
 
@@ -118,15 +124,6 @@ export function KabarEditorForm({
         </div>
       ) : null}
 
-      {state?.success && state.message ? (
-        <div
-          role="status"
-          className="flex items-start gap-2.5 rounded-2xl border border-emerald-800/25 bg-secondary px-4 py-3.5 text-xs sm:text-sm font-semibold text-forest-950"
-        >
-          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-800" />
-          <span>{state.message}</span>
-        </div>
-      ) : null}
 
       <div className="rounded-[1.5rem] bg-surface border border-line p-5 sm:p-7 shadow-[var(--shadow-card)] space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

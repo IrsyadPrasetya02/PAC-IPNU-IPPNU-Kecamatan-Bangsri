@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminNotification } from "@/components/admin/admin-notifications";
+
 import { useActionState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Loader2, X } from "lucide-react";
@@ -15,6 +17,7 @@ interface EditorProps {
 }
 
 export function DokumentasiEditorForm({ editingAlbum, kegiatanOptions }: EditorProps) {
+  const notify = useAdminNotification();
   const router = useRouter();
   function closeForm() {
     router.replace("/admin/dokumentasi");
@@ -23,7 +26,10 @@ export function DokumentasiEditorForm({ editingAlbum, kegiatanOptions }: EditorP
   const [state, formAction, isSaving] = useActionState(
     async (previous: CrudActionState, data: FormData) => {
       const result = await saveDokumentasiAction(previous, data);
-      if (result.success) closeForm();
+      if (result.success) {
+        notify(result.message ?? "Berhasil disimpan.");
+        closeForm();
+      }
       return result;
     },
     {}

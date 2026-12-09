@@ -1,3 +1,4 @@
+import { AdminNotifications } from "@/components/admin/admin-notifications";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -116,7 +117,9 @@ export default function ProtectedAdminLayout({
 }) {
   return (
     <Suspense fallback={<AdminShellFallback />}>
-      <AdminProtectedShell>{children}</AdminProtectedShell>
+      <AdminNotifications>
+        <AdminProtectedShell>{children}</AdminProtectedShell>
+      </AdminNotifications>
     </Suspense>
   );
 }

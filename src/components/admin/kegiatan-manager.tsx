@@ -1,17 +1,18 @@
 "use client";
 
+import { ConfirmDeleteButton } from "@/components/admin/confirm-delete-button";
+import { useAdminNotification } from "@/components/admin/admin-notifications";
+
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import {
   CalendarDays,
-  CheckCircle2,
+  AlertCircle,
   Clock,
   MapPin,
   Pencil,
   Plus,
   Search,
-  Trash2,
-  X,
 } from "lucide-react";
 import {
   deleteKegiatanAction,
@@ -31,6 +32,7 @@ export function KegiatanManager({
   items,
   todayIso,
 }: KegiatanManagerProps) {
+  const notify = useAdminNotification();
   const [query, setQuery] = useState("");
   const [filterTime, setFilterTime] = useState<"all" | "upcoming" | "past">(
     "all"
@@ -40,14 +42,10 @@ export function KegiatanManager({
   const [isDeleting, startDeleteTransition] = useTransition();
 
   function handleDelete(item: Kegiatan) {
-    const confirmed = window.confirm(
-      `Hapus agenda kegiatan "${item.judul}" pada ${formatTanggalIndo(item.tanggal, "long")}?`
-    );
-    if (!confirmed) return;
-
     startDeleteTransition(async () => {
       const res = await deleteKegiatanAction(item.id);
-      setFeedback(res.error ? `Gagal: ${res.error}` : res.message ?? null);
+      setFeedback(res.error ?? null);
+      if (res.success && res.message) notify(res.message);
     });
   }
 
@@ -118,9 +116,9 @@ export function KegiatanManager({
       </div>
 
       {feedback ? (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-800/25 bg-secondary px-4 py-3 text-xs sm:text-sm font-semibold text-forest-950">
+        <div role="alert" className="flex items-center justify-between gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-semibold text-forest-950">
           <span className="inline-flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-red-700 shrink-0" />
             <span>{feedback}</span>
           </span>
           <button
@@ -129,7 +127,7 @@ export function KegiatanManager({
             aria-label="Tutup pesan"
             className="text-ink-subtle hover:text-forest-950 cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            Tutup
           </button>
         </div>
       ) : null}
@@ -193,15 +191,11 @@ export function KegiatanManager({
                     <Pencil className="w-3.5 h-3.5 text-emerald-800" />
                     <span>Edit</span>
                   </button>
-                  <button
-                    type="button"
+                  <ConfirmDeleteButton
                     disabled={isDeleting}
-                    onClick={() => handleDelete(item)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50/70 hover:bg-red-100 px-3 py-2 text-xs font-bold text-red-700 transition-colors cursor-pointer disabled:opacity-50"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Hapus</span>
-                  </button>
+                    message={`Hapus agenda kegiatan "${item.judul}" pada ${formatTanggalIndo(item.tanggal, "long")}?`}
+                    onConfirm={() => handleDelete(item)}
+                  />
                 </div>
               </article>
             );

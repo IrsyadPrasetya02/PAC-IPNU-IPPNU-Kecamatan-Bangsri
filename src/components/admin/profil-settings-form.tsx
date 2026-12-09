@@ -1,9 +1,10 @@
 "use client";
 
+import { useAdminNotification } from "@/components/admin/admin-notifications";
+
 import { useActionState, useState } from "react";
 import {
   AlertCircle,
-  CheckCircle2,
   Loader2,
   Plus,
   Save,
@@ -24,8 +25,13 @@ interface ProfilSettingsFormProps {
 const INITIAL_STATE: CrudActionState = {};
 
 export function ProfilSettingsForm({ settings }: ProfilSettingsFormProps) {
+  const notify = useAdminNotification();
   const [state, formAction, isPending] = useActionState(
-    updateSiteSettingsAction,
+    async (previous: CrudActionState, data: FormData) => {
+      const result = await updateSiteSettingsAction(previous, data);
+      if (result.success && result.message) notify(result.message);
+      return result;
+    },
     INITIAL_STATE
   );
 
@@ -65,15 +71,6 @@ export function ProfilSettingsForm({ settings }: ProfilSettingsFormProps) {
         </div>
       ) : null}
 
-      {state?.success && state.message ? (
-        <div
-          role="status"
-          className="flex items-start gap-2.5 rounded-2xl border border-emerald-800/25 bg-secondary px-4 py-3.5 text-xs sm:text-sm font-semibold text-forest-950"
-        >
-          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-800" />
-          <span>{state.message}</span>
-        </div>
-      ) : null}
 
       {/* Kartu 1: Tentang Kami & Hero Banner */}
       <section className="rounded-[1.5rem] bg-surface border border-line p-5 sm:p-7 shadow-[var(--shadow-card)] space-y-5">

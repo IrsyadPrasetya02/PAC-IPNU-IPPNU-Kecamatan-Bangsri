@@ -1,13 +1,15 @@
 "use client";
 
+import { ConfirmDeleteButton } from "@/components/admin/confirm-delete-button";
+import { useAdminNotification } from "@/components/admin/admin-notifications";
+
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import {
-  CheckCircle2,
+  AlertCircle,
   Images,
   Pencil,
   Plus,
-  Trash2,
   X,
 } from "lucide-react";
 import {
@@ -26,19 +28,16 @@ interface DokumentasiManagerProps {
 export function DokumentasiManager({
   albums,
 }: DokumentasiManagerProps) {
+  const notify = useAdminNotification();
   const router = useRouter();
   const [feedback, setFeedback] = useState<string | null>(null);
   const [isDeleting, startDeleteTransition] = useTransition();
 
   function handleDelete(album: Dokumentasi) {
-    const confirmed = window.confirm(
-      `Hapus seluruh album dokumentasi "${album.nama_kegiatan}" (${album.foto_urls.length} foto)?`
-    );
-    if (!confirmed) return;
-
     startDeleteTransition(async () => {
       const res = await deleteDokumentasiAction(album.id);
-      setFeedback(res.error ? `Gagal: ${res.error}` : res.message ?? null);
+      setFeedback(res.error ?? null);
+      if (res.success && res.message) notify(res.message);
     });
   }
 
@@ -63,9 +62,9 @@ export function DokumentasiManager({
       </div>
 
       {feedback ? (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-800/25 bg-secondary px-4 py-3 text-xs sm:text-sm font-semibold text-forest-950">
+        <div role="alert" className="flex items-center justify-between gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-semibold text-forest-950">
           <span className="inline-flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-red-700 shrink-0" />
             <span>{feedback}</span>
           </span>
           <button
@@ -140,15 +139,11 @@ export function DokumentasiManager({
                     <Pencil className="w-3.5 h-3.5 text-emerald-800" />
                     <span>Kelola Foto</span>
                   </button>
-                  <button
-                    type="button"
+                  <ConfirmDeleteButton
                     disabled={isDeleting}
-                    onClick={() => handleDelete(album)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50/70 hover:bg-red-100 px-3 py-1.5 text-xs font-bold text-red-700 transition-colors cursor-pointer disabled:opacity-50"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Hapus</span>
-                  </button>
+                    message={`Hapus seluruh album dokumentasi "${album.nama_kegiatan}" (${album.foto_urls.length} foto)?`}
+                    onConfirm={() => handleDelete(album)}
+                  />
                 </div>
               </article>
             );
